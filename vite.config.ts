@@ -38,17 +38,14 @@ const VENDOR_CHUNKS: Array<[name: string, pattern: RegExp]> = [
   ["vendor-icons", /[\\/]node_modules[\\/]lucide-react[\\/]/],
 ];
 
-function manualChunks(id: string): string | undefined {
-  // Rollup's CommonJS interop helpers are shared by every CJS package. Left
-  // unassigned they land in whichever manual chunk claims them first (the charts
-  // chunk), and the entry then statically imports 400 kB of charts it never uses.
-  if (id.includes("commonjsHelpers")) return "vendor-react";
-  if (!id.includes("node_modules")) return undefined;
-  for (const [name, pattern] of VENDOR_CHUNKS) {
-    if (pattern.test(id)) return name;
-  }
-  return undefined;
-}
+// Rolldown (Vite 8): the function form of manualChunks is deprecated and let the
+// React CJS wrapper be absorbed by the charts chunk (entry then preloaded 420 kB
+// of charts). Explicit groups with priorities keep React in vendor-react.
+const codeSplittingGroups = VENDOR_CHUNKS.map(([name, test], i) => ({
+  name,
+  test,
+  priority: VENDOR_CHUNKS.length - i,
+}));
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -64,12 +61,12 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   build: {
-    rollupOptions: {
-      output: { manualChunks },
+    rolldownOptions: {
+      output: { codeSplitting: { groups: codeSplittingGroups } },
     },
   },
 }));

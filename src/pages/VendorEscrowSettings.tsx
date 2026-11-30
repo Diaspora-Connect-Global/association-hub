@@ -65,7 +65,7 @@ import {
 const milestoneSchema = z.object({
   name: z.string().min(1, "Milestone name is required").max(100),
   percentage: z
-    .number({ invalid_type_error: "Percentage is required" })
+    .number({ error: "Percentage is required" })
     .min(1)
     .max(100),
   description: z.string().max(500).optional().or(z.literal("")),
