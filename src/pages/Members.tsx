@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Loader2, RefreshCw, ShieldMinus, ShieldPlus, UserMinus, UserPlus } from "lucide-react";
+import { Loader2, Megaphone, RefreshCw, ShieldMinus, ShieldPlus, UserMinus, UserPlus } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { JoinPolicyBanner } from "@/components/JoinPolicyBanner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -38,6 +38,10 @@ import { userLabel } from "@/lib/userLabel";
 import { inviteOutcome } from "@/lib/inviteOutcome";
 // ClientError.message embeds the whole request (ids included): show server messages only.
 import { graphqlErrorMessage, isPermissionRefusal, safeServerMessage } from "@/lib/graphqlErrors";
+import { MessageMembersDialog } from "@/components/members/MessageMembersDialog";
+import { SentMessagesList } from "@/components/members/SentMessagesList";
+import { useMemberAnnouncements } from "@/hooks/useMemberAnnouncements";
+import { useMemberAnnouncementT } from "@/hooks/useMemberAnnouncementT";
 import { PersonPicker } from "@/components/pickers/PersonPicker";
 import type { PersonSearchResult } from "@/services/graphql/association/peopleSearch";
 
@@ -95,6 +99,9 @@ export default function Members() {
   const [invitee, setInvitee] = useState<PersonSearchResult | null>(null);
   const [inviting, setInviting] = useState(false);
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
+  const [messageOpen, setMessageOpen] = useState(false);
+  const { t: ta } = useMemberAnnouncementT();
+  const announcements = useMemberAnnouncements("ASSOCIATION", associationId ?? "");
   const setPendingRequestsCount = useAssociationAdminStore((state) => state.setPendingRequestsCount);
   const association = useAssociationAdminStore((state) => state.association);
   const setAssociation = useAssociationAdminStore((state) => state.setAssociation);
@@ -483,6 +490,29 @@ export default function Members() {
           </CardContent>
         </Card>
 
+        {associationId && (
+          <Card>
+            <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
+              <CardTitle>{ta("dialogTitle")}</CardTitle>
+              <Button onClick={() => setMessageOpen(true)}>
+                <Megaphone className="mr-2 h-4 w-4" aria-hidden="true" />
+                {ta("button")}
+              </Button>
+            </CardHeader>
+            <CardContent>
+              <SentMessagesList
+                items={announcements.items}
+                loading={announcements.loading}
+                loadingMore={announcements.loadingMore}
+                hasMore={announcements.nextCursor !== null}
+                errorKey={announcements.errorKey}
+                onLoadMore={() => void announcements.loadMore()}
+                onRetry={() => void announcements.refresh()}
+              />
+            </CardContent>
+          </Card>
+        )}
+
         {association && (
           <JoinPolicyBanner joinPolicy={association.joinPolicy} entityLabel="association" />
         )}
@@ -597,6 +627,15 @@ export default function Members() {
           </CardContent>
         </Card>
       </div>
+      {associationId && (
+        <MessageMembersDialog
+          open={messageOpen}
+          onOpenChange={setMessageOpen}
+          ownerType="ASSOCIATION"
+          ownerId={associationId}
+          onSent={() => void announcements.refresh()}
+        />
+      )}
     </AdminLayout>
   );
 }
