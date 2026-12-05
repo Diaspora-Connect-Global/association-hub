@@ -102,6 +102,10 @@ export default function Members() {
   const [messageOpen, setMessageOpen] = useState(false);
   const { t: ta } = useMemberAnnouncementT();
   const announcements = useMemberAnnouncements("ASSOCIATION", associationId ?? "");
+  // The gateway decides who may message members (staff role, `registries.manage`, or an admin membership the
+  // console cannot see). When it refuses the sent-messages list, hide the whole card instead of showing a
+  // permission error on every visit.
+  const canMessageMembers = !!associationId && announcements.errorKey !== "errors.MEMBER_ANNOUNCEMENT_NOT_ALLOWED";
   const setPendingRequestsCount = useAssociationAdminStore((state) => state.setPendingRequestsCount);
   const association = useAssociationAdminStore((state) => state.association);
   const setAssociation = useAssociationAdminStore((state) => state.setAssociation);
@@ -490,7 +494,7 @@ export default function Members() {
           </CardContent>
         </Card>
 
-        {associationId && (
+        {canMessageMembers && (
           <Card>
             <CardHeader className="flex flex-col gap-3 space-y-0 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle>{ta("dialogTitle")}</CardTitle>
@@ -627,7 +631,7 @@ export default function Members() {
           </CardContent>
         </Card>
       </div>
-      {associationId && (
+      {canMessageMembers && associationId && (
         <MessageMembersDialog
           open={messageOpen}
           onOpenChange={setMessageOpen}
