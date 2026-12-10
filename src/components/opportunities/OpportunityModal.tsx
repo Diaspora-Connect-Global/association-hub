@@ -187,7 +187,7 @@ export function OpportunityModal({
             </div>
 
             {(opportunity.scope || opportunity.eligibilityCriteria) && (
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {opportunity.scope && (
                   <div>
                     <h4 className="font-medium mb-2">Responsibilities</h4>

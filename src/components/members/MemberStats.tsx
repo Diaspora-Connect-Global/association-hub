@@ -12,7 +12,7 @@ export function MemberStats({
   suspendedMembers,
 }: MemberStatsProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
       <div className="rounded-lg border border-border-subtle surface-default p-4">
         <p className="caption-small text-text-secondary">Total Members</p>
         <p className="heading-small text-text-primary">{totalMembers.toLocaleString()}</p>

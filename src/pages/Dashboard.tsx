@@ -99,7 +99,7 @@ function FullDashboard() {
         </Card>
       )}
 
-      <div className="mb-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <MetricCard label={t.totalMembers} value={stats?.totalMembers ?? "—"} icon={Users} />
         <MetricCard label={t.activeMembers} value={stats?.activeMembers ?? "—"} icon={UserCheck} />
         <MetricCard label="Pending requests" value={stats?.pendingRequests ?? "—"} icon={Clock3} />
@@ -110,7 +110,7 @@ function FullDashboard() {
         />
       </div>
 
-      <div className="mb-8 grid gap-6 lg:grid-cols-2">
+      <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Association profile</CardTitle>

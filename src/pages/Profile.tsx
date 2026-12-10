@@ -413,7 +413,7 @@ export default function Profile() {
   return (
     <AdminLayout title={t.associationProfileSettings} subtitle={t.associationProfileSubtitle}>
       <SectionTabs section="settings" labelKey="settings" />
-      <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
+      <div className="mb-6 flex flex-wrap lg:flex-nowrap items-center justify-end gap-3">
         <Button variant="outline" onClick={handleCancel}>
           {t.cancel}
         </Button>
@@ -457,7 +457,7 @@ export default function Profile() {
               <h3 className="section-header">{t.associationIdentity}</h3>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="name" className="label-small">
                   {t.associationName} *
@@ -520,7 +520,7 @@ export default function Profile() {
 
               <div className="space-y-2">
                 <Label className="label-small">{t.logo}</Label>
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap lg:flex-nowrap items-center gap-4">
                   <div className="flex h-20 w-20 items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted">
                     {logoUploading ? (
                       <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -552,7 +552,7 @@ export default function Profile() {
 
               <div className="space-y-2">
                 <Label className="label-small">{t.bannerImage}</Label>
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap lg:flex-nowrap items-center gap-4">
                   <div className="flex h-20 w-32 items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted">
                     {bannerUploading ? (
                       <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -593,7 +593,7 @@ export default function Profile() {
                 <h3 className="section-header">{t.primaryContactDetails}</h3>
               </div>
 
-              <div className="grid gap-6 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="email" className="label-small">
                     {t.contactEmail}
@@ -689,7 +689,7 @@ export default function Profile() {
               <h3 className="section-header">{t.memberPolicies}</h3>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="space-y-2">
                 <Label className="label-small">{t.joinPolicy} *</Label>
                 <Controller
@@ -759,7 +759,7 @@ export default function Profile() {
               </div>
 
               {paidAssociation && (
-                <div className="grid gap-6 lg:grid-cols-2 animate-fade-in">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 animate-fade-in">
                   <div className="space-y-2">
                     <Label className="label-small">{t.paymentType}</Label>
                     <Controller
@@ -966,7 +966,7 @@ export default function Profile() {
               <User className="h-4 w-4 text-muted-foreground" />
               <h3 className="section-header">Your Admin Identity</h3>
             </div>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <p className="caption-small text-muted-foreground mb-1">Name</p>
                 <p className="label-small">

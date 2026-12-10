@@ -238,7 +238,7 @@ export function CreateEditOpportunityModal({
 
         <ScrollArea className="max-h-[75vh] px-6 pb-6">
           <div className="space-y-6 py-4">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="opportunity-title">Title</Label>
                 <Input
@@ -342,7 +342,7 @@ export function CreateEditOpportunityModal({
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label>Application Method</Label>
                 <Select
@@ -396,7 +396,7 @@ export function CreateEditOpportunityModal({
               )}
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div className="space-y-2">
                 <Label>Work Mode</Label>
                 <Select
@@ -483,7 +483,7 @@ export function CreateEditOpportunityModal({
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="skills">Skills</Label>
                 <Input

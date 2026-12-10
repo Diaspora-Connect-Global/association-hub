@@ -192,11 +192,11 @@ export function ApplicationModal({
         <Separator />
 
         <DialogFooter className="px-6 py-4">
-          <div className="flex w-full flex-wrap justify-between gap-2">
+          <div className="flex w-full flex-wrap lg:flex-nowrap justify-between gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               Close
             </Button>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap gap-2">
               <Button variant="outline" className="gap-2" onClick={() => onReview(notes)}>
                 <User className="h-4 w-4" />
                 Move to reviewing

@@ -263,7 +263,7 @@ export default function AdminProfile() {
       />
 
       {/* Header Actions */}
-      <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
+      <div className="mb-6 flex flex-wrap lg:flex-nowrap items-center justify-end gap-3">
         <Button
           variant="outline"
           onClick={() => resetPersonalForm()}
@@ -302,11 +302,11 @@ export default function AdminProfile() {
               </p>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Avatar */}
               <div className="space-y-4 lg:col-span-2">
                 <Label className="label-small">Profile Picture</Label>
-                <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                <div className="flex flex-wrap lg:flex-nowrap items-center gap-4 sm:gap-6">
                   <Avatar className="h-24 w-24 border-4 border-primary/20">
                     <AvatarImage
                       src={avatarUrl}

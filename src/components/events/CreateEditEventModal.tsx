@@ -516,7 +516,7 @@ export function CreateEditEventModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 pt-4 border-t border-border">
           <Button
             variant="outline"
             onClick={handleBack}

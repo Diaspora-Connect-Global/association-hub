@@ -132,7 +132,7 @@ export default function GroupDetail() {
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div className="min-w-0">
                 <h1 className="text-xl sm:text-2xl font-display font-bold text-foreground break-words">{group.name}</h1>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
+                <div className="flex flex-wrap lg:flex-nowrap items-center gap-x-3 gap-y-1 mt-2">
                   <PrivacyBadge privacy={group.privacy} />
                   <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                     <Users className="h-4 w-4" />

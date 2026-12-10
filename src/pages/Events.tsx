@@ -504,7 +504,7 @@ export default function Events() {
       </div>
 
       {/* Stats */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-4">
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground">{t.upcomingEvents}</p>
           <p className="text-2xl font-bold text-foreground">{upcomingCount}</p>
@@ -544,7 +544,7 @@ export default function Events() {
           {loading ? (
             <div className="text-center py-16 text-muted-foreground">Loading events…</div>
           ) : filteredEvents.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredEvents.map((event, index) => (
                 <div
                   key={event.id}

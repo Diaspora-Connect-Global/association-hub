@@ -394,8 +394,8 @@ export function CreateEditPostModal({
         </ScrollArea>
 
         <DialogFooter className="px-4 py-4 border-t border-border sm:px-6">
-          <div className="flex w-full flex-wrap justify-between gap-2">
-            <div className="flex flex-wrap gap-2">
+          <div className="flex w-full flex-wrap lg:flex-nowrap justify-between gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap gap-2">
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 {t.cancel}
               </Button>
@@ -404,7 +404,7 @@ export function CreateEditPostModal({
                 {t.preview}
               </Button>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap gap-2">
               <Button variant="secondary" className="gap-2" onClick={() => handleSubmit("draft")}>
                 <Save className="h-4 w-4" />
                 {t.saveDraft}

@@ -695,7 +695,7 @@ export default function VendorEscrowSettings() {
           )}
 
           {/* Save Button */}
-          <div className="flex flex-wrap justify-end gap-3 pt-4">
+          <div className="flex flex-wrap lg:flex-nowrap justify-end gap-3 pt-4">
             <Button variant="outline">{t.cancel}</Button>
             <Button onClick={handleSave} disabled={saving}>
               <Save className="h-4 w-4 mr-1.5" />
