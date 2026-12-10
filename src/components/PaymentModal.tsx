@@ -75,7 +75,7 @@ function PaymentForm({ amount, currency, onSuccess, onCancel }: PaymentFormProps
 
   return (
     <form onSubmit={(e) => { void handleSubmit(e); }} className="space-y-5">
-      <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 flex items-center justify-between">
+      <div className="rounded-lg border border-border bg-muted/30 px-4 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <CreditCard className="h-4 w-4 text-muted-foreground" />
           <span className="label-small text-muted-foreground">Amount due</span>
