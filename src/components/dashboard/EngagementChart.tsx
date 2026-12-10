@@ -25,7 +25,7 @@ export function EngagementChart({ points, loading }: EngagementChartProps) {
   const unavailable = [t.posts, t.comments, t.likes];
 
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h3 className="section-header">{t.userGrowthOverTime}</h3>
         <ul className="flex flex-wrap items-center gap-4" aria-label={t.chartLegend}>

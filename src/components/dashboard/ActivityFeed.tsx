@@ -48,8 +48,8 @@ export function ActivityFeed() {
   };
 
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
-      <div className="mb-6 flex items-center justify-between">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h3 className="section-header">{t.recentActivity}</h3>
         <button className="label-small text-brand hover:opacity-80">
           {t.viewAll}
