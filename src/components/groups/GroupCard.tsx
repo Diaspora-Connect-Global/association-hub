@@ -81,7 +81,7 @@ export function GroupCard({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-between border-t border-border pt-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
           <span className="text-xs text-muted-foreground">
             {t.createdOn} {group.createdAt}
           </span>

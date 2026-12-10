@@ -224,8 +224,8 @@ export default function Groups() {
   return (
     <AdminLayout title={t.groupsTitle} subtitle="Groups for this association">
       <div className="space-y-6">
-        <div className="flex items-center justify-between gap-4">
-          <div className="relative flex-1 max-w-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="relative w-full sm:max-w-sm sm:flex-1">
             <Input
               placeholder="Search groups..."
               value={searchTerm}

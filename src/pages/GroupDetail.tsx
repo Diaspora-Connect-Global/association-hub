@@ -130,9 +130,9 @@ export default function GroupDetail() {
               Back to groups
             </Button>
             <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div>
-                <h1 className="text-2xl font-display font-bold text-foreground">{group.name}</h1>
-                <div className="flex items-center gap-3 mt-2">
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-display font-bold text-foreground break-words">{group.name}</h1>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
                   <PrivacyBadge privacy={group.privacy} />
                   <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
                     <Users className="h-4 w-4" />
@@ -147,7 +147,7 @@ export default function GroupDetail() {
           </div>
 
           <Tabs value={tab} onValueChange={setTab} className="space-y-4">
-            <TabsList className="w-full justify-start overflow-x-auto">
+            <TabsList className="w-full justify-start overflow-x-auto [&>*]:shrink-0">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="members">Members</TabsTrigger>
               <TabsTrigger value="chat">Chat</TabsTrigger>

@@ -96,7 +96,7 @@ export function GroupDetailsModal({
               </div>
             )}
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Users className="h-4 w-4" />
                 <span>Members</span>
@@ -104,7 +104,7 @@ export function GroupDetailsModal({
               <span className="font-medium text-foreground">{group.memberCount}</span>
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 {notificationIcons[group.defaultNotifications]}
                 <span>Notifications</span>
@@ -114,7 +114,7 @@ export function GroupDetailsModal({
               </span>
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Calendar className="h-4 w-4" />
                 <span>Created</span>

@@ -36,7 +36,7 @@ export default function OverviewTab({ group }: { group: Group }) {
 
       <section className="rounded-xl border border-border bg-card p-5 space-y-4">
         <h2 className="font-medium">Details</h2>
-        <dl className="grid grid-cols-2 gap-3 text-sm">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
           <div>
             <dt className="text-muted-foreground">Created</dt>
             <dd>{new Date(group.createdAt).toLocaleDateString()}</dd>
