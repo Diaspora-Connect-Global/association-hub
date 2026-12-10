@@ -144,7 +144,7 @@ export function PostModal({
 
         <ScrollArea className="flex-1 px-6 pb-6">
           <Tabs defaultValue="content" className="mt-4">
-            <TabsList className="mb-4">
+            <TabsList className="mb-4 max-w-full justify-start overflow-x-auto [&>*]:shrink-0">
               <TabsTrigger value="content">Content</TabsTrigger>
               <TabsTrigger value="engagement">Engagement</TabsTrigger>
               <TabsTrigger value="moderation">Moderation</TabsTrigger>
@@ -216,7 +216,7 @@ export function PostModal({
                   <div className="space-y-2">
                     {comments.slice(0, 5).map((comment) => (
                       <div key={comment.id} className="rounded-lg border border-border p-3">
-                        <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center justify-between gap-3 mb-1">
                           <span className="text-sm font-medium">{comment.author}</span>
                           <span className="text-xs text-muted-foreground">{comment.createdAt}</span>
                         </div>

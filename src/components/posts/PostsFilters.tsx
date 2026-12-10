@@ -52,7 +52,7 @@ export function PostsFilters({
   const t = useT();
 
   return (
-    <div className="w-80 flex-shrink-0 space-y-6">
+    <div className="w-full flex-shrink-0 space-y-6 lg:w-80">
       {/* Post Actions Section */}
       <div className="rounded-xl border border-border bg-card p-4">
         <h3 className="mb-4 text-sm font-semibold text-foreground">{t.postActions}</h3>

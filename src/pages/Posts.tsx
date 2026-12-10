@@ -772,6 +772,7 @@ export default function Posts() {
             className="gap-2"
             onClick={openCreate}
             disabled={!canManagePosts}
+            aria-label={t.newPost}
           >
             <Plus className="h-4 w-4" />
             <span className="hidden sm:inline">{t.newPost}</span>
@@ -1063,7 +1064,7 @@ export default function Posts() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4 overflow-y-auto flex-1">
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <div className="flex items-center gap-1">
                 <MessageSquare className="h-4 w-4" />
                 <span>{viewPost?.comments} comments</span>

@@ -16,7 +16,7 @@ export function PostAnalyticsWidget({
   onOpenModerationQueue,
 }: PostAnalyticsWidgetProps) {
   return (
-    <div className="w-80 flex-shrink-0 space-y-4">
+    <div className="w-full flex-shrink-0 space-y-4 lg:w-80">
       {/* Post Analytics */}
       <Card>
         <CardHeader className="pb-3">
@@ -75,7 +75,7 @@ export function PostAnalyticsWidget({
       {/* Recent Comments / Moderation Queue */}
       <Card>
         <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <CardTitle className="text-sm font-semibold">Recent Comments</CardTitle>
             <Button variant="ghost" size="sm" onClick={onOpenModerationQueue}>
               <Flag className="mr-1 h-3.5 w-3.5" />
@@ -92,7 +92,7 @@ export function PostAnalyticsWidget({
                     key={comment.id}
                     className="rounded-lg border border-border p-2.5"
                   >
-                    <div className="mb-1 flex items-center justify-between">
+                    <div className="mb-1 flex items-center justify-between gap-3">
                       <span className="text-xs font-medium">{comment.author}</span>
                       <span className="text-xs text-muted-foreground">
                         {comment.createdAt}

@@ -166,7 +166,7 @@ export function CreateEditPostModal({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl max-h-[90vh] p-0">
-        <DialogHeader className="px-6 pt-6 pb-2">
+        <DialogHeader className="px-4 pt-6 pb-2 sm:px-6">
           <DialogTitle>{isEdit ? t.editPost : t.createPost}</DialogTitle>
           {lastSaved && (
             <p className="text-xs text-muted-foreground">
@@ -176,8 +176,8 @@ export function CreateEditPostModal({
         </DialogHeader>
 
         <ScrollArea className="max-h-[calc(90vh-180px)]">
-          <Tabs defaultValue="content" className="px-6">
-            <TabsList className="mb-4">
+          <Tabs defaultValue="content" className="px-4 sm:px-6">
+            <TabsList className="mb-4 max-w-full justify-start overflow-x-auto [&>*]:shrink-0">
               <TabsTrigger value="content">{t.content}</TabsTrigger>
               <TabsTrigger value="media">{t.media}</TabsTrigger>
               <TabsTrigger value="options">{t.options}</TabsTrigger>
@@ -263,7 +263,7 @@ export function CreateEditPostModal({
                 </p>
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <Label>{t.allowComments}</Label>
                   <p className="text-xs text-muted-foreground">{t.letMembersCommentPost}</p>
@@ -302,7 +302,7 @@ export function CreateEditPostModal({
 
             {/* Options Tab */}
             <TabsContent value="options" className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <Label>{t.pinToTopLabel}</Label>
                   <p className="text-xs text-muted-foreground">
@@ -312,7 +312,7 @@ export function CreateEditPostModal({
                 <Checkbox checked={pinned} onCheckedChange={(c) => setPinned(!!c)} />
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <Label>{t.allowReactions}</Label>
                   <p className="text-xs text-muted-foreground">{t.letMembersReact}</p>
@@ -320,7 +320,7 @@ export function CreateEditPostModal({
                 <Switch checked={allowReactions} onCheckedChange={setAllowReactions} />
               </div>
 
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <Label>{t.notifyMembersLabel}</Label>
                   <p className="text-xs text-muted-foreground">
@@ -357,7 +357,7 @@ export function CreateEditPostModal({
 
             {/* Moderation Tab */}
             <TabsContent value="moderation" className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <Label>{t.requireReview}</Label>
                   <p className="text-xs text-muted-foreground">
@@ -393,9 +393,9 @@ export function CreateEditPostModal({
           </Tabs>
         </ScrollArea>
 
-        <DialogFooter className="px-6 py-4 border-t border-border">
-          <div className="flex w-full justify-between">
-            <div className="flex gap-2">
+        <DialogFooter className="px-4 py-4 border-t border-border sm:px-6">
+          <div className="flex w-full flex-wrap justify-between gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={() => onOpenChange(false)}>
                 {t.cancel}
               </Button>
@@ -404,7 +404,7 @@ export function CreateEditPostModal({
                 {t.preview}
               </Button>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="secondary" className="gap-2" onClick={() => handleSubmit("draft")}>
                 <Save className="h-4 w-4" />
                 {t.saveDraft}
