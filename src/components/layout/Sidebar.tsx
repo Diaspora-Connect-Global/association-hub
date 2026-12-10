@@ -59,12 +59,18 @@ interface NavGroup {
 interface SidebarProps {
   collapsed: boolean;
   onToggle: () => void;
+  /** "drawer" renders the same menu inside the mobile Sheet: always full width, never icon-only. */
+  variant?: "desktop" | "drawer";
+  /** Called after any navigation / action inside the menu (the drawer closes on it). */
+  onNavigate?: () => void;
 }
 
 /** Entries an events-only association keeps: events, members & join requests, settings (with admins and audit). */
 const EVENTS_ONLY_NAV_IDS = ["dashboard", "events", "members", "settings"];
 
-export function Sidebar({ collapsed, onToggle }: SidebarProps) {
+export function Sidebar({ collapsed: collapsedProp, onToggle, variant = "desktop", onNavigate }: SidebarProps) {
+  const isDrawer = variant === "drawer";
+  const collapsed = isDrawer ? false : collapsedProp;
   const location = useLocation();
   const { eventsOnly } = useEventsOnly();
   const navigate = useNavigate();
@@ -107,6 +113,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
     .join("") || "AA";
 
   const handleLogout = () => {
+    onNavigate?.();
     signOutAdmin();
     navigate("/login", { replace: true });
   };
@@ -213,6 +220,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
   // Quick action handlers
   const handleQuickAction = (action: "post" | "event" | "opportunity" | "listing") => {
+    onNavigate?.();
     switch (action) {
       case "post":
         navigate("/posts", { state: { openCreate: true } });
@@ -229,6 +237,8 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
     }
   };
 
+  const Shell = isDrawer ? "div" : "aside";
+
   const renderNavItem = (item: NavItem) => {
     const Icon = item.icon;
     const isActive = [item.path, ...(item.matchPaths ?? [])].some((p) => pathMatches(location.pathname, p));
@@ -236,6 +246,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
     const navContent = (
       <Link
         to={item.path}
+        onClick={onNavigate}
         aria-current={isActive ? "page" : undefined}
         aria-label={collapsed ? item.label : undefined}
         className={cn(
@@ -280,10 +291,12 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
   return (
     <TooltipProvider delayDuration={0}>
-      <aside 
+      <Shell
         className={cn(
-          "fixed left-0 top-0 z-40 flex h-screen flex-col bg-sidebar border-r border-sidebar-border transition-all duration-300",
-          collapsed ? "w-16" : "w-64"
+          isDrawer
+            ? "flex h-full flex-col bg-sidebar"
+            : "fixed left-0 top-0 z-40 hidden h-screen flex-col bg-sidebar border-r border-sidebar-border transition-all duration-300 md:flex",
+          !isDrawer && (collapsed ? "w-16" : "w-64")
         )}
       >
         {/* App Logo */}
@@ -392,6 +405,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               <TooltipTrigger asChild>
                 <NavLink
                   to="/admin-profile"
+                  onClick={onNavigate}
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground label-small hover:opacity-90 transition-opacity flex-shrink-0"
                 >
                   {adminInitials}
@@ -408,6 +422,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
                 <div className="flex-1 min-w-0">
                   <NavLink
                     to="/admin-profile"
+                    onClick={onNavigate}
                     className="label-small text-sidebar-foreground truncate block hover:text-primary transition-colors"
                   >
                     {adminName}
@@ -426,7 +441,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           </div>
         </div>
 
-      </aside>
+      </Shell>
     </TooltipProvider>
   );
 }

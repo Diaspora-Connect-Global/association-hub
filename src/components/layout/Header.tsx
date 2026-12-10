@@ -1,4 +1,4 @@
-import { Search, HelpCircle, LogOut, PanelLeft, PanelLeftClose } from "lucide-react";
+import { Search, HelpCircle, LogOut, Menu, PanelLeft, PanelLeftClose } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AdminNotificationsBell } from "@/components/layout/AdminNotificationsBell";
@@ -16,9 +16,11 @@ interface HeaderProps {
   subtitle?: string;
   sidebarCollapsed?: boolean;
   onToggleSidebar?: () => void;
+  /** Opens the mobile navigation drawer (the hamburger shows below md only). */
+  onOpenMobileNav?: () => void;
 }
 
-export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar }: HeaderProps) {
+export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar, onOpenMobileNav }: HeaderProps) {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
   const t = useT();
@@ -37,16 +39,28 @@ export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar }: H
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-16 items-center justify-between px-6">
+      <div className="flex h-16 items-center justify-between gap-2 px-4 sm:px-6">
         {/* Left side: Sidebar Toggle + Association Selector + Title */}
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-2 md:gap-4">
+          {/* Mobile menu: opens the navigation drawer */}
+          {onOpenMobileNav && (
+            <button
+              type="button"
+              onClick={onOpenMobileNav}
+              aria-label={t.openMenu}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          )}
+
           {/* Sidebar Toggle */}
           {onToggleSidebar && (
             <Tooltip>
               <TooltipTrigger asChild>
                 <button
                   onClick={onToggleSidebar}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="hidden h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:flex"
                 >
                   {sidebarCollapsed ? (
                     <PanelLeft className="h-5 w-5" />
@@ -62,7 +76,7 @@ export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar }: H
           )}
 
           {/* Association Scope */}
-          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-2">
+          <div className="hidden items-center gap-3 rounded-lg border border-border bg-card px-3 py-2 md:flex">
             {association?.avatarUrl ? (
               <img src={association.avatarUrl} alt={associationLabel} className="h-10 w-10 rounded-full object-cover" />
             ) : (
@@ -84,14 +98,14 @@ export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar }: H
           <div className="h-6 w-px bg-border hidden md:block" />
 
           {/* Title */}
-          <div className="hidden md:block">
-            <h1 className="page-title">{title}</h1>
-            {subtitle && <p className="body-small text-muted-foreground">{subtitle}</p>}
+          <div className="min-w-0">
+            <h1 className="page-title truncate text-lg sm:text-2xl">{title}</h1>
+            {subtitle && <p className="body-small truncate text-muted-foreground">{subtitle}</p>}
           </div>
         </div>
 
         {/* Search & Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           {/* Search */}
           <div className="relative hidden lg:block">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -105,7 +119,7 @@ export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar }: H
           </div>
 
           {/* Help */}
-          <button className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <button className="hidden h-9 w-9 items-center justify-center rounded-lg text-muted-foreground sm:flex transition-colors hover:bg-muted hover:text-foreground">
             <HelpCircle className="h-5 w-5" />
           </button>
 
@@ -116,6 +130,7 @@ export function Header({ title, subtitle, sidebarCollapsed, onToggleSidebar }: H
           <button
             type="button"
             onClick={handleLogout}
+            aria-label={t.logout}
             className="flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
             <LogOut className="h-4 w-4" />

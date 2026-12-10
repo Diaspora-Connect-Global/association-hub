@@ -1147,6 +1147,7 @@ type TranslationKeys = {
 
   // Sidebar groups (merged menu) + Profile join policy
   navMenu: string;
+  openMenu: string;
   navContent: string;
   navPeople: string;
   navSupport: string;
@@ -2344,6 +2345,7 @@ const translations: Record<Language, TranslationKeys> = {
 
     // Sidebar groups (merged menu) + Profile join policy
     navMenu: "Main menu",
+    openMenu: "Open menu",
     navContent: "Content",
     navPeople: "People",
     navSupport: "Support",
@@ -3539,6 +3541,7 @@ const translations: Record<Language, TranslationKeys> = {
 
     // Sidebar groups (merged menu) + Profile join policy
     navMenu: "Menu principal",
+    openMenu: "Ouvrir le menu",
     navContent: "Contenu",
     navPeople: "Personnes",
     navSupport: "Assistance",
@@ -4734,6 +4737,7 @@ const translations: Record<Language, TranslationKeys> = {
 
     // Sidebar groups (merged menu) + Profile join policy
     navMenu: "Hauptmenü",
+    openMenu: "Menü öffnen",
     navContent: "Inhalte",
     navPeople: "Personen",
     navSupport: "Support",
@@ -5916,6 +5920,7 @@ const translations: Record<Language, TranslationKeys> = {
 
     // Sidebar groups (merged menu) + Profile join policy
     navMenu: "Menú principal",
+    openMenu: "Abrir el menú",
     navContent: "Contenido",
     navPeople: "Personas",
     navSupport: "Soporte",
@@ -7108,6 +7113,7 @@ const translations: Record<Language, TranslationKeys> = {
 
     // Sidebar groups (merged menu) + Profile join policy
     navMenu: "Menu principale",
+    openMenu: "Apri il menu",
     navContent: "Contenuti",
     navPeople: "Persone",
     navSupport: "Assistenza",
