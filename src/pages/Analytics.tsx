@@ -173,7 +173,7 @@ export default function Analytics() {
           <div className="flex items-center gap-2">
             {/* Period selector */}
             <Select value={period} onValueChange={setPeriod}>
-              <SelectTrigger className="w-[160px]">
+              <SelectTrigger className="w-full sm:w-[160px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -235,7 +235,7 @@ export default function Analytics() {
 
         {/* Charts */}
         <Tabs defaultValue="overview" className="space-y-4">
-          <TabsList>
+          <TabsList className="max-w-full justify-start overflow-x-auto [&>*]:shrink-0">
             <TabsTrigger value="overview">{t.overviewTab}</TabsTrigger>
             <TabsTrigger value="users">{t.usersTab}</TabsTrigger>
             <TabsTrigger value="content">{t.contentTab}</TabsTrigger>
@@ -405,7 +405,7 @@ export default function Analytics() {
           </div>
 
           <Select value={moduleFilter} onValueChange={setModuleFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder="Module" />
             </SelectTrigger>
             <SelectContent>
@@ -422,7 +422,7 @@ export default function Analytics() {
           </Select>
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>

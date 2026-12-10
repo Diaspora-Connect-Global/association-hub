@@ -78,7 +78,7 @@ export function AuditLogDetailsModal({
             {/* Basic Information */}
             <div className="space-y-3">
               <h4 className="text-sm font-semibold text-foreground">Basic Information</h4>
-              <div className="grid grid-cols-2 gap-4 p-4 rounded-lg border border-border bg-muted/30">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 p-4 rounded-lg border border-border bg-muted/30">
                 <div className="flex items-start gap-2">
                   <Clock className="h-4 w-4 text-muted-foreground mt-0.5" />
                   <div>
@@ -120,7 +120,7 @@ export function AuditLogDetailsModal({
             <div className="space-y-3">
               <h4 className="text-sm font-semibold text-foreground">Action Details</h4>
               <div className="space-y-4 p-4 rounded-lg border border-border bg-muted/30">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <p className="text-xs text-muted-foreground mb-1">Action Type</p>
                     <Badge variant={actionTypeColors[log.actionType]} className="capitalize">
@@ -143,17 +143,17 @@ export function AuditLogDetailsModal({
                   </div>
                 )}
                 {(log.previousValue || log.newValue) && (
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {log.previousValue && (
                       <div className="p-2 rounded bg-destructive/10 border border-destructive/20">
                         <p className="text-xs text-muted-foreground mb-1">Previous Value</p>
-                        <p className="text-sm font-mono text-destructive">{log.previousValue}</p>
+                        <p className="text-sm font-mono text-destructive break-all">{log.previousValue}</p>
                       </div>
                     )}
                     {log.newValue && (
                       <div className="p-2 rounded bg-green-500/10 border border-green-500/20">
                         <p className="text-xs text-muted-foreground mb-1">New Value</p>
-                        <p className="text-sm font-mono text-green-600">{log.newValue}</p>
+                        <p className="text-sm font-mono text-green-600 break-all">{log.newValue}</p>
                       </div>
                     )}
                   </div>

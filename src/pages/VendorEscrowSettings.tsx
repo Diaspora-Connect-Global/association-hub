@@ -227,8 +227,8 @@ export default function VendorEscrowSettings() {
           {/* Escrow Overview Card */}
           <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
             <CardHeader>
-              <div className="flex items-start justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <CardTitle className="flex items-center gap-2">
                     <Shield className="h-5 w-5 text-primary" />
                     {t.escrowProtection}
@@ -287,7 +287,7 @@ export default function VendorEscrowSettings() {
               {/* Milestones Configuration */}
               <Card>
                 <CardHeader>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <CardTitle className="flex items-center gap-2">
                         <Milestone className="h-5 w-5" />
@@ -308,7 +308,7 @@ export default function VendorEscrowSettings() {
                 <CardContent className="space-y-4">
                   {/* Progress Bar */}
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-sm">
+                    <div className="flex items-center justify-between gap-3 text-sm">
                       <span className="text-muted-foreground">{t.totalAllocation}</span>
                       <span
                         className={
@@ -350,7 +350,7 @@ export default function VendorEscrowSettings() {
                       settings.defaultMilestones.map((milestone, index) => (
                         <div
                           key={milestone.id}
-                          className="flex items-start gap-3 p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
+                          className="flex items-start gap-3 p-3 sm:p-4 rounded-lg border bg-card hover:bg-accent/50 transition-colors"
                         >
                           <div className="flex flex-col items-center gap-1">
                             <Button
@@ -376,7 +376,7 @@ export default function VendorEscrowSettings() {
                             </Button>
                           </div>
 
-                          <div className="flex-1 space-y-3">
+                          <div className="min-w-0 flex-1 space-y-3">
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                               <div className="md:col-span-2">
                                 <Label className="text-xs text-muted-foreground">
@@ -460,7 +460,7 @@ export default function VendorEscrowSettings() {
                     <>
                       <Separator />
                       <div className="p-4 rounded-lg border-2 border-dashed border-primary/30 bg-primary/5 space-y-4">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-3">
                           <h4 className="font-medium">{t.milestone}</h4>
                           <Badge variant="secondary">{remainingPercentage}%</Badge>
                         </div>
@@ -665,7 +665,7 @@ export default function VendorEscrowSettings() {
 
                   <Separator />
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <div className="space-y-0.5">
                       <Label>{t.requireBuyerConfirmation}</Label>
                       <p className="text-xs text-muted-foreground">{t.buyerMustConfirm}</p>
@@ -695,7 +695,7 @@ export default function VendorEscrowSettings() {
           )}
 
           {/* Save Button */}
-          <div className="flex justify-end gap-3 pt-4">
+          <div className="flex flex-wrap justify-end gap-3 pt-4">
             <Button variant="outline">{t.cancel}</Button>
             <Button onClick={handleSave} disabled={saving}>
               <Save className="h-4 w-4 mr-1.5" />

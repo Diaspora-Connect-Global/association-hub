@@ -51,7 +51,7 @@ export default function RolesAdmins() {
     <AdminLayout title={t.rolesAdminsTitle} subtitle={t.rolesAdminsSubtitle}>
       <SectionTabs section="settings" labelKey="settings" />
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
+        <TabsList className="max-w-full justify-start overflow-x-auto [&>*]:shrink-0">
           <TabsTrigger value="roles">{t.rolesTabRoles}</TabsTrigger>
           <TabsTrigger value="admins">{t.rolesTabAdmins}</TabsTrigger>
         </TabsList>

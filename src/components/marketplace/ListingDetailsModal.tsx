@@ -140,7 +140,7 @@ export function ListingDetailsModal({
 
             {/* Tabs */}
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="w-full grid grid-cols-3">
+              <TabsList className="flex w-full justify-start overflow-x-auto sm:grid sm:grid-cols-3 [&>*]:shrink-0">
                 <TabsTrigger value="overview">{t.overview}</TabsTrigger>
                 <TabsTrigger value="orders">{t.orders}</TabsTrigger>
                 <TabsTrigger value="reviews">{t.reviews}</TabsTrigger>

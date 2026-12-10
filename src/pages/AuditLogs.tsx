@@ -262,7 +262,7 @@ export default function AuditLogs() {
           </div>
 
           <Select value={userTypeFilter} onValueChange={setUserTypeFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-full sm:w-[150px]">
               <SelectValue placeholder={t.userTypeFilter} />
             </SelectTrigger>
             <SelectContent>
@@ -274,7 +274,7 @@ export default function AuditLogs() {
           </Select>
 
           <Select value={actionTypeFilter} onValueChange={setActionTypeFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder={t.actionColumn} />
             </SelectTrigger>
             <SelectContent>
@@ -293,7 +293,7 @@ export default function AuditLogs() {
           </Select>
 
           <Select value={moduleFilter} onValueChange={setModuleFilter}>
-            <SelectTrigger className="w-[150px]">
+            <SelectTrigger className="w-full sm:w-[150px]">
               <SelectValue placeholder={t.moduleColumn} />
             </SelectTrigger>
             <SelectContent>
@@ -312,7 +312,7 @@ export default function AuditLogs() {
 
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="w-[200px] justify-start text-left font-normal">
+              <Button variant="outline" className="w-full sm:w-[200px] justify-start text-left font-normal">
                 <CalendarIcon className="mr-2 h-4 w-4" />
                 {dateRange.from ? (
                   dateRange.to ? (

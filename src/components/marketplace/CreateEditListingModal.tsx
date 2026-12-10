@@ -120,7 +120,7 @@ export function CreateEditListingModal({
         </DialogHeader>
 
         {/* Step Indicator */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between gap-3 mb-6">
           {steps.map((step, index) => (
             <div key={step.id} className="flex items-center">
               <div className="flex flex-col items-center">
@@ -239,7 +239,7 @@ export function CreateEditListingModal({
 
           {currentStep === 2 && (
             <>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label>{t.currency}</Label>
                   <Select
@@ -272,7 +272,7 @@ export function CreateEditListingModal({
 
               {formData.type === "product" && (
                 <>
-                  <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+                  <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                     <div>
                       <Label>{t.unlimitedInventory}</Label>
                       <p className="text-sm text-muted-foreground">
@@ -301,7 +301,7 @@ export function CreateEditListingModal({
                 </>
               )}
 
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.allowPreorders}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -318,7 +318,7 @@ export function CreateEditListingModal({
 
           {currentStep === 3 && (
             <>
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.publishNow}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -331,7 +331,7 @@ export function CreateEditListingModal({
                 />
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.allowReviews}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -344,7 +344,7 @@ export function CreateEditListingModal({
                 />
               </div>
 
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.featuredListing}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -361,7 +361,7 @@ export function CreateEditListingModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-border">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
           <Button
             variant="outline"
             onClick={handleBack}

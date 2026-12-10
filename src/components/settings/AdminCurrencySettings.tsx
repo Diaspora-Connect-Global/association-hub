@@ -159,7 +159,7 @@ export function AdminCurrencySettings({ defaultCurrency, onCurrencyChange }: Adm
     <>
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle className="flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
@@ -192,7 +192,7 @@ export function AdminCurrencySettings({ defaultCurrency, onCurrencyChange }: Adm
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Default Currency Selection */}
-          <div className="flex items-center justify-between p-4 rounded-lg border bg-muted/30">
+          <div className="flex flex-col gap-3 p-4 rounded-lg border bg-muted/30 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <Label className="text-base font-medium">Platform Default Currency</Label>
               <p className="text-sm text-muted-foreground">
@@ -201,7 +201,7 @@ export function AdminCurrencySettings({ defaultCurrency, onCurrencyChange }: Adm
             </div>
             <div className="flex items-center gap-3">
               <Select value={baseCurrency} onValueChange={(v) => handleBaseCurrencyChange(v as Currency)}>
-                <SelectTrigger className="w-[200px]">
+                <SelectTrigger className="w-full sm:w-[200px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -223,7 +223,7 @@ export function AdminCurrencySettings({ defaultCurrency, onCurrencyChange }: Adm
 
           {/* Exchange Rates Table */}
           <div>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-col gap-2 mb-4 sm:flex-row sm:items-center sm:justify-between">
               <h4 className="text-sm font-medium">Exchange Rates (Base: USD)</h4>
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Clock className="h-3 w-3" />
@@ -231,7 +231,7 @@ export function AdminCurrencySettings({ defaultCurrency, onCurrencyChange }: Adm
               </div>
             </div>
 
-            <div className="rounded-md border overflow-hidden">
+            <div className="rounded-md border overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>

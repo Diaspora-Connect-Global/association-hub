@@ -91,7 +91,7 @@ export function ListingCard({
         </p>
 
         {/* Price & Stock */}
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex items-center justify-between gap-3">
           <span className="text-lg font-bold text-foreground">
             {formatMinorUnits(listing.price, listing.currency, settings.language)}
           </span>
@@ -132,7 +132,7 @@ export function ListingCard({
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-between border-t border-border pt-3">
+        <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
           <span className="text-xs text-muted-foreground">
             {listing.createdAt}
           </span>

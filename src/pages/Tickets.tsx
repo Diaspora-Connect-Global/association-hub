@@ -103,7 +103,7 @@ export default function Tickets() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Select value={statusFilter} onValueChange={(value: ReportStatus) => setStatusFilter(value)}>
-            <SelectTrigger className="w-[220px]">
+            <SelectTrigger className="w-full sm:w-[220px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
