@@ -174,7 +174,7 @@ export function CreateEditEventModal({
         </DialogHeader>
 
         {/* Step Indicator */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between gap-3 mb-6">
           {steps.map((step, index) => (
             <div key={step.id} className="flex items-center">
               <div className="flex flex-col items-center">
@@ -303,7 +303,7 @@ export function CreateEditEventModal({
                   </PopoverContent>
                 </Popover>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="startTime">{t.startTime} *</Label>
                   <Input
@@ -386,7 +386,7 @@ export function CreateEditEventModal({
 
           {currentStep === 3 && (
             <>
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.isPaidEvent}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -399,7 +399,7 @@ export function CreateEditEventModal({
                 />
               </div>
               {formData.isPaid && (
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label>{t.currency}</Label>
                     <Select
@@ -431,7 +431,7 @@ export function CreateEditEventModal({
                   </div>
                 </div>
               )}
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.limitParticipants}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -475,7 +475,7 @@ export function CreateEditEventModal({
 
           {currentStep === 5 && (
             <>
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.publishEventNow}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -487,7 +487,7 @@ export function CreateEditEventModal({
                   onCheckedChange={(checked) => updateField("publishNow", checked)}
                 />
               </div>
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.sendNotification}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -499,7 +499,7 @@ export function CreateEditEventModal({
                   onCheckedChange={(checked) => updateField("notifyMembers", checked)}
                 />
               </div>
-              <div className="flex items-center justify-between p-4 rounded-lg border border-border">
+              <div className="flex items-center justify-between gap-3 p-4 rounded-lg border border-border">
                 <div>
                   <Label>{t.allowCommentsLabel}</Label>
                   <p className="text-sm text-muted-foreground">
@@ -516,7 +516,7 @@ export function CreateEditEventModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-border">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
           <Button
             variant="outline"
             onClick={handleBack}

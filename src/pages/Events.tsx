@@ -451,18 +451,18 @@ export default function Events() {
     <AdminLayout title={t.eventsTitle} subtitle={t.eventsSubtitle}>
       {/* Top Controls */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+        <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+          <div className="relative w-full sm:w-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder={t.searchEvents}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 w-64"
+              className="pl-9 w-full sm:w-64"
             />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder={t.statusPlaceholder} />
             </SelectTrigger>
             <SelectContent>
@@ -476,7 +476,7 @@ export default function Events() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger className="w-full sm:w-[120px]">
               <SelectValue placeholder={t.typePlaceholder} />
             </SelectTrigger>
             <SelectContent>
@@ -486,7 +486,7 @@ export default function Events() {
             </SelectContent>
           </Select>
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-full sm:w-[160px]">
               <SelectValue placeholder={t.sortPlaceholder} />
             </SelectTrigger>
             <SelectContent>
@@ -525,7 +525,7 @@ export default function Events() {
 
       {/* Tabs for Events & Analytics */}
       <Tabs defaultValue="events" className="w-full">
-        <TabsList className="mb-6">
+        <TabsList className="mb-6 max-w-full justify-start overflow-x-auto [&>*]:shrink-0">
           <TabsTrigger value="events" className="gap-2">
             <Calendar className="h-4 w-4" />
             {t.events}

@@ -134,7 +134,7 @@ export function EventCard({
         )}
 
         {/* Footer */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <div>
             {event.isPaid && event.ticketPrice ? (
               <span className="text-lg font-bold text-foreground">

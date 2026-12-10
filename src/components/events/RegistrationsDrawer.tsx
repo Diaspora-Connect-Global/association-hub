@@ -307,7 +307,7 @@ export function RegistrationsDrawer({
         </SheetHeader>
 
         <Tabs defaultValue="registrations" className="mt-6">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="flex w-full justify-start overflow-x-auto sm:grid sm:grid-cols-2 [&>*]:shrink-0">
             <TabsTrigger value="registrations">Registrations</TabsTrigger>
             <TabsTrigger value="manage">Approvals &amp; staff</TabsTrigger>
           </TabsList>
@@ -326,7 +326,7 @@ export function RegistrationsDrawer({
                 </div>
                 {event.isPaid && (
                   <Select value={paymentFilter} onValueChange={setPaymentFilter}>
-                    <SelectTrigger className="w-[140px]">
+                    <SelectTrigger className="w-full sm:w-[140px]">
                       <SelectValue placeholder={t.payment} />
                     </SelectTrigger>
                     <SelectContent>
@@ -351,7 +351,7 @@ export function RegistrationsDrawer({
                   {tx("exportCsv")}
                 </Button>
                 <Select value={checkInFilter} onValueChange={setCheckInFilter}>
-                  <SelectTrigger className="w-[140px]">
+                  <SelectTrigger className="w-full sm:w-[140px]">
                     <SelectValue placeholder={t.status} />
                   </SelectTrigger>
                   <SelectContent>

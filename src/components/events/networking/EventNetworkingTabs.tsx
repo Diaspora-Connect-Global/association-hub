@@ -7,7 +7,7 @@ import { RegistrationSettingsPanel } from "./RegistrationSettingsPanel";
 export function EventNetworkingTabs({ eventId, onChanged }: { eventId: string; onChanged?: () => void }) {
   return (
     <Tabs defaultValue="approvals" className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="flex w-full justify-start overflow-x-auto sm:grid sm:grid-cols-3 [&>*]:shrink-0">
         <TabsTrigger value="approvals">Approvals</TabsTrigger>
         <TabsTrigger value="staff">Staff</TabsTrigger>
         <TabsTrigger value="settings">Registration</TabsTrigger>
