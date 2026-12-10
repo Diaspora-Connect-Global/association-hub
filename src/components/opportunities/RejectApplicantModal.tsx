@@ -70,7 +70,7 @@ export function RejectApplicantModal({
             />
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <div className="space-y-0.5">
               <Label>Send Rejection Email</Label>
               <p className="text-xs text-muted-foreground">Notify the applicant via email</p>

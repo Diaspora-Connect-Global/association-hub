@@ -153,7 +153,7 @@ export function ApplicantsDrawer({
               />
             </div>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-36">
+              <SelectTrigger className="w-full sm:w-36">
                 <SelectValue placeholder="Filter" />
               </SelectTrigger>
               <SelectContent>

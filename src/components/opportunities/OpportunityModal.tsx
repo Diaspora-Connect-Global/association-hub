@@ -223,16 +223,16 @@ export function OpportunityModal({
             <div>
               <h4 className="font-medium mb-2">Application Settings</h4>
               <div className="rounded-lg border border-border p-4">
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="text-sm">Application Method</span>
                   <Badge variant="outline">{formatEnumLabel(opportunity.applicationMethod)}</Badge>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <span className="text-sm">Visibility</span>
                   <span className="text-sm text-muted-foreground">{formatEnumLabel(opportunity.visibility)}</span>
                 </div>
                 {opportunity.externalLink && (
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="mt-3 flex items-center justify-between gap-3">
                     <span className="text-sm flex items-center gap-2"><Link2 className="h-4 w-4" />External Link</span>
                     <a className="text-sm text-primary hover:underline" href={opportunity.externalLink} target="_blank" rel="noreferrer">
                       Open link
@@ -240,9 +240,9 @@ export function OpportunityModal({
                   </div>
                 )}
                 {opportunity.applicationEmail && (
-                  <div className="mt-3 flex items-center justify-between">
+                  <div className="mt-3 flex items-center justify-between gap-3">
                     <span className="text-sm flex items-center gap-2"><Mail className="h-4 w-4" />Application Email</span>
-                    <span className="text-sm text-muted-foreground">{opportunity.applicationEmail}</span>
+                    <span className="min-w-0 break-all text-sm text-muted-foreground">{opportunity.applicationEmail}</span>
                   </div>
                 )}
               </div>
@@ -251,23 +251,23 @@ export function OpportunityModal({
             <div>
               <h4 className="font-medium mb-2">Metadata</h4>
               <div className="rounded-lg border border-border p-4">
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="text-sm">Category</span>
                   <Badge variant="outline">{formatEnumLabel(opportunity.category)}</Badge>
                 </div>
                 {opportunity.subCategory && (
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between gap-3 mb-3">
                     <span className="text-sm">Sub-category</span>
                     <span className="text-sm text-muted-foreground">{opportunity.subCategory}</span>
                   </div>
                 )}
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between gap-3 mb-3">
                   <span className="text-sm">Work Mode</span>
                   <span className="text-sm text-muted-foreground">
                     {opportunity.deliveryMode ? formatEnumLabel(opportunity.deliveryMode) : "Not set"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <span className="text-sm">Engagement Type</span>
                   <span className="text-sm text-muted-foreground">
                     {opportunity.commitmentType ? formatEnumLabel(opportunity.commitmentType) : "Not set"}

@@ -52,7 +52,7 @@ export function OpportunitiesFilters({
   const t = useT();
 
   return (
-    <div className="w-72 flex-shrink-0 space-y-6">
+    <div className="w-full flex-shrink-0 space-y-6 lg:w-72">
       {/* Opportunity Actions */}
       <div className="rounded-xl border border-border bg-card p-4">
         <h3 className="mb-4 text-sm font-semibold text-foreground">{t.opportunityActions}</h3>

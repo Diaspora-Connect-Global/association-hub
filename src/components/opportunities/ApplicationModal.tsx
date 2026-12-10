@@ -85,7 +85,7 @@ export function ApplicationModal({
         <ScrollArea className="max-h-[calc(90vh-200px)] px-6">
           <div className="space-y-4 pb-4">
             <h4 className="font-medium">Application Information</h4>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="flex items-center gap-2 text-sm">
                 <User className="h-4 w-4 text-muted-foreground" />
                 <span>{personLabel(application.applicantId)}</span>
@@ -129,7 +129,7 @@ export function ApplicationModal({
             {(application.applicationFiles ?? []).length > 0 ? (
               <div className="space-y-2">
                 {(application.applicationFiles ?? []).map((file) => (
-                  <div key={file.path} className="flex items-center justify-between rounded-lg border border-border p-3">
+                  <div key={file.path} className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
                     <div className="flex items-center gap-3">
                       <FileText className="h-5 w-5 text-muted-foreground" />
                       <div>
@@ -192,11 +192,11 @@ export function ApplicationModal({
         <Separator />
 
         <DialogFooter className="px-6 py-4">
-          <div className="flex w-full justify-between">
+          <div className="flex w-full flex-wrap justify-between gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               Close
             </Button>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" className="gap-2" onClick={() => onReview(notes)}>
                 <User className="h-4 w-4" />
                 Move to reviewing

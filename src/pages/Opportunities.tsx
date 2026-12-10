@@ -434,7 +434,7 @@ export default function Opportunities() {
   if (!associationId) {
     return (
       <AdminLayout title={t.opportunitiesTitle} subtitle={t.opportunitiesSubtitle}>
-        <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+        <div className="rounded-xl border border-border bg-card p-4 sm:p-6 text-sm text-muted-foreground">
           This page requires an authenticated association admin session. Ownership and scope are enforced by the JWT.
         </div>
       </AdminLayout>
@@ -499,7 +499,7 @@ export default function Opportunities() {
           <Button variant="outline" size="icon" className="h-9 w-9" onClick={() => void loadOpportunities()} disabled={loading}>
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
           </Button>
-          <Button className="gap-2" onClick={() => setCreateModalOpen(true)}>
+          <Button className="gap-2" onClick={() => setCreateModalOpen(true)} aria-label={t.newOpportunity}>
             <Plus className="h-4 w-4" />
             <span className="hidden sm:inline">{t.newOpportunity}</span>
           </Button>
