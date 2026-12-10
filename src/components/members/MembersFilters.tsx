@@ -40,7 +40,7 @@ export function MembersFilters({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="relative w-72">
+      <div className="relative w-full sm:w-72">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-secondary" />
         <Input
           type="text"
@@ -52,7 +52,7 @@ export function MembersFilters({
       </div>
 
       <Select value={statusFilter} onValueChange={onStatusChange}>
-        <SelectTrigger className="w-44">
+        <SelectTrigger className="w-full sm:w-44">
           <SelectValue placeholder={t.membershipStatus} />
         </SelectTrigger>
         <SelectContent>
@@ -67,7 +67,7 @@ export function MembersFilters({
 
       {isPaidAssociation && (
         <Select value={paymentFilter} onValueChange={onPaymentChange}>
-          <SelectTrigger className="w-44">
+          <SelectTrigger className="w-full sm:w-44">
             <SelectValue placeholder={t.paymentStatus} />
           </SelectTrigger>
           <SelectContent>
@@ -82,7 +82,7 @@ export function MembersFilters({
       )}
 
       <Select value={roleFilter} onValueChange={onRoleChange}>
-        <SelectTrigger className="w-36">
+        <SelectTrigger className="w-full sm:w-36">
           <SelectValue placeholder={t.role} />
         </SelectTrigger>
         <SelectContent>
@@ -94,7 +94,7 @@ export function MembersFilters({
       </Select>
 
       <Select value={sortBy} onValueChange={onSortChange}>
-        <SelectTrigger className="w-44">
+        <SelectTrigger className="w-full sm:w-44">
           <SelectValue placeholder={t.sortBy} />
         </SelectTrigger>
         <SelectContent>

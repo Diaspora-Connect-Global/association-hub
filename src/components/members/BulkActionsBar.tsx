@@ -23,11 +23,12 @@ export function BulkActionsBar({
   if (selectedCount === 0) return null;
 
   return (
-    <div className="flex items-center justify-between rounded-lg surface-brand-light border border-border-brand p-3">
+    <div className="flex flex-col gap-3 rounded-lg surface-brand-light border border-border-brand p-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-3">
         <button 
           onClick={onClearSelection}
           className="rounded-full p-1 hover:surface-subtle"
+          aria-label="Clear selection"
         >
           <X className="h-4 w-4 text-text-brand" />
         </button>
@@ -36,7 +37,7 @@ export function BulkActionsBar({
         </span>
       </div>
       
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button variant="outline" size="sm" onClick={onSendAnnouncement} className="gap-1">
           <Megaphone className="h-4 w-4" />
           Send Announcement

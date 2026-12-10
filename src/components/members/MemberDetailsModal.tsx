@@ -79,7 +79,7 @@ export function MemberDetailsModal({
                 {member.status}
               </StatusBadge>
             </div>
-            <p className="body-small text-text-secondary">{member.email}</p>
+            <p className="body-small text-text-secondary break-all">{member.email}</p>
           </div>
           <div className="flex gap-2">
             {member.role === "member" && (
@@ -106,14 +106,14 @@ export function MemberDetailsModal({
         {/* Personal Info */}
         <div className="py-4">
           <h3 className="label-medium text-text-primary mb-3">Personal Information</h3>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <p className="caption-small text-text-secondary">Full Name</p>
               <p className="body-small text-text-primary">{member.name}</p>
             </div>
             <div>
               <p className="caption-small text-text-secondary">Email</p>
-              <p className="body-small text-text-primary">{member.email}</p>
+              <p className="body-small text-text-primary break-all">{member.email}</p>
             </div>
             <div>
               <p className="caption-small text-text-secondary">Phone Number</p>
@@ -139,7 +139,7 @@ export function MemberDetailsModal({
         {/* Membership Info */}
         <div className="py-4">
           <h3 className="label-medium text-text-primary mb-3">Membership Information</h3>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <p className="caption-small text-text-secondary">Role in Association</p>
               <p className="body-small text-text-primary capitalize">{member.role}</p>
@@ -165,7 +165,7 @@ export function MemberDetailsModal({
             <Separator />
             <div className="py-4">
               <h3 className="label-medium text-text-primary mb-3">Payment Information</h3>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <p className="caption-small text-text-secondary">Payment Type</p>
                   <p className="body-small text-text-primary">Subscription</p>
@@ -196,7 +196,7 @@ export function MemberDetailsModal({
         {/* Activity Summary */}
         <div className="py-4">
           <h3 className="label-medium text-text-primary mb-3">Activity Summary</h3>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-lg surface-subtle p-4 text-center">
               <p className="heading-small text-text-brand">{memberDetails.eventsAttended}</p>
               <p className="caption-small text-text-secondary">Events Attended</p>
