@@ -413,7 +413,7 @@ export default function Profile() {
   return (
     <AdminLayout title={t.associationProfileSettings} subtitle={t.associationProfileSubtitle}>
       <SectionTabs section="settings" labelKey="settings" />
-      <div className="mb-6 flex items-center justify-end gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
         <Button variant="outline" onClick={handleCancel}>
           {t.cancel}
         </Button>
@@ -452,7 +452,7 @@ export default function Profile() {
 
         {/* Basic Information Tab */}
         <TabsContent value="basic_info">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
             <div className="mb-6">
               <h3 className="section-header">{t.associationIdentity}</h3>
             </div>
@@ -520,7 +520,7 @@ export default function Profile() {
 
               <div className="space-y-2">
                 <Label className="label-small">{t.logo}</Label>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <div className="flex h-20 w-20 items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted">
                     {logoUploading ? (
                       <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -552,7 +552,7 @@ export default function Profile() {
 
               <div className="space-y-2">
                 <Label className="label-small">{t.bannerImage}</Label>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <div className="flex h-20 w-32 items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted">
                     {bannerUploading ? (
                       <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -588,7 +588,7 @@ export default function Profile() {
         {/* Contact Information Tab */}
         <TabsContent value="contact_info">
           <div className="space-y-6">
-            <div className="rounded-xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
               <div className="mb-6">
                 <h3 className="section-header">{t.primaryContactDetails}</h3>
               </div>
@@ -632,7 +632,7 @@ export default function Profile() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
               <div className="mb-6">
                 <h3 className="section-header">{t.countriesServed}</h3>
               </div>
@@ -684,7 +684,7 @@ export default function Profile() {
 
         {/* Membership Settings Tab */}
         <TabsContent value="membership">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
             <div className="mb-6">
               <h3 className="section-header">{t.memberPolicies}</h3>
             </div>
@@ -739,14 +739,14 @@ export default function Profile() {
 
         {/* Payment Tab */}
         <TabsContent value="payment">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
             <div className="mb-6">
               <h3 className="section-header">{t.payment}</h3>
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-4">
+                <div className="min-w-0">
                   <p className="label-small">{t.paidAssociation}</p>
                 </div>
                 <Controller
@@ -835,8 +835,8 @@ export default function Profile() {
 
         {/* Communities Tab */}
         <TabsContent value="communities">
-          <div className="rounded-xl border border-border bg-card p-6">
-            <div className="mb-6 flex items-center justify-between">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="section-header">{t.linkedCommunities}</h3>
               </div>
@@ -846,7 +846,7 @@ export default function Profile() {
               </Button>
             </div>
 
-            <div className="rounded-lg border border-border overflow-hidden">
+            <div className="rounded-lg border border-border overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
@@ -961,7 +961,7 @@ export default function Profile() {
 
         {/* Admins Tab */}
         <TabsContent value="admins">
-          <div className="rounded-xl border border-border bg-card p-6 mb-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6 mb-6">
             <div className="mb-4 flex items-center gap-2">
               <User className="h-4 w-4 text-muted-foreground" />
               <h3 className="section-header">Your Admin Identity</h3>
@@ -991,8 +991,8 @@ export default function Profile() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6">
-            <div className="mb-6 flex items-center justify-between">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="section-header">{t.manageAdmins}</h3>
               </div>
@@ -1002,7 +1002,7 @@ export default function Profile() {
               </Button>
             </div>
 
-            <div className="rounded-lg border border-border overflow-hidden">
+            <div className="rounded-lg border border-border overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">

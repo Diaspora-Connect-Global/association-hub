@@ -69,7 +69,7 @@ export function OutgoingLinkRequests({ associationId }: OutgoingLinkRequestsProp
       </h3>
       <p className="body-small text-muted-foreground mb-4">{t.outgoingLinkRequestsDesc}</p>
 
-      <div className="rounded-lg border border-border overflow-hidden">
+      <div className="rounded-lg border border-border overflow-x-auto">
         <table className="w-full">
           <thead>
             <tr className="border-b border-border bg-muted/50">

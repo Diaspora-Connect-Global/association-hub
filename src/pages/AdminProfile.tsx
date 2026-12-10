@@ -263,7 +263,7 @@ export default function AdminProfile() {
       />
 
       {/* Header Actions */}
-      <div className="mb-6 flex items-center justify-end gap-3">
+      <div className="mb-6 flex flex-wrap items-center justify-end gap-3">
         <Button
           variant="outline"
           onClick={() => resetPersonalForm()}
@@ -294,7 +294,7 @@ export default function AdminProfile() {
 
         {/* ── Personal Information Tab ─────────────────────────────────── */}
         <TabsContent value="personal">
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
             <div className="mb-6">
               <h3 className="section-header">Personal Information</h3>
               <p className="body-small text-muted-foreground mt-1">
@@ -306,7 +306,7 @@ export default function AdminProfile() {
               {/* Avatar */}
               <div className="space-y-4 lg:col-span-2">
                 <Label className="label-small">Profile Picture</Label>
-                <div className="flex items-center gap-6">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                   <Avatar className="h-24 w-24 border-4 border-primary/20">
                     <AvatarImage
                       src={avatarUrl}
@@ -431,7 +431,7 @@ export default function AdminProfile() {
         <TabsContent value="security">
           <div className="space-y-6">
             {/* Password Change */}
-            <div className="rounded-xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
               <div className="mb-6">
                 <h3 className="section-header">{t.changePassword}</h3>
                 <p className="body-small text-muted-foreground mt-1">
@@ -550,7 +550,7 @@ export default function AdminProfile() {
             </div>
 
             {/* Two-Factor Authentication */}
-            <div className="rounded-xl border border-border bg-card p-6">
+            <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
               <div className="mb-6">
                 <h3 className="section-header">{t.twoFactorAuth}</h3>
                 <p className="body-small text-muted-foreground mt-1">
@@ -559,8 +559,8 @@ export default function AdminProfile() {
               </div>
 
               <div className="space-y-6">
-                <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                  <div className="flex items-center gap-4">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-4">
+                  <div className="flex min-w-0 items-center gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                       <Smartphone className="h-5 w-5 text-primary" />
                     </div>
