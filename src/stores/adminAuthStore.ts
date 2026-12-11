@@ -8,6 +8,7 @@ import {
 } from "@/services/graphql/adminAuth";
 import type { AdminLoginResponse, AdminTwoFactorCodeSent, AdminUserInfo } from "@/services/graphql/adminAuth";
 import { useAssociationAdminStore } from "@/stores/associationAdminStore";
+import { clearTwoFactorPromptSeen } from "@/lib/twoFactorPrompt";
 import { clearAllDrafts } from "@/lib/composerDraft";
 import { graphqlErrorMessage, safeServerMessage } from "@/lib/graphqlErrors";
 
@@ -133,6 +134,7 @@ function finishSignIn(response: AdminLoginResponse, set: SetState): LoginResult 
     jwtScopeType === "ASSOCIATION" &&
     jwtRole === "ASSOCIATION_ADMIN"
   ) {
+    clearTwoFactorPromptSeen(); // a new sign-in session may show the two-step recommendation again
     writeStoredActivity(Date.now()); // a fresh sign-in is activity (a stale value must not sign it straight out)
     set({
       accessToken: response.accessToken,
@@ -211,6 +213,7 @@ export const useAdminAuthStore = create<AdminAuthState>()(
       resendTwoFactorCode: (twoFactorToken) => resendAdminTwoFactorLoginCode(twoFactorToken),
 
       logout: () => {
+        clearTwoFactorPromptSeen();
         set({
           accessToken: null,
           refreshToken: null,

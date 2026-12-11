@@ -104,7 +104,7 @@ export default function SetPassword() {
               {t.setPasswordTitle}
             </CardTitle>
             <CardDescription>
-              {step === "request" ? t.setPasswordDescRequest : t.setPasswordDescReset}
+              {step === "request" ? t.setPasswordDescRequest : t.setPasswordDescReset.replace("{{email}}", email.trim())}
             </CardDescription>
           </CardHeader>
           <CardContent>

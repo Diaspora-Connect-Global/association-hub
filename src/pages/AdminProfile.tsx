@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -65,6 +65,10 @@ type PasswordValues = z.infer<typeof passwordSchema>;
 export default function AdminProfile() {
   const t = useT();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const { hash } = useLocation();
+  const initialTab = searchParams.get("tab") === "security" ? "security" : "personal";
+  const twoFactorRef = useRef<HTMLDivElement>(null);
 
   // Password visibility toggles
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
@@ -115,6 +119,13 @@ export default function AdminProfile() {
     setAvatarUrl(profile.avatarUrl ?? "");
   }, [profile, resetPersonalForm]);
 
+  // Arriving from the two-step recommendation: bring the card into view once the tab has rendered.
+  useEffect(() => {
+    if (hash !== "#two-factor") return;
+    const id = window.setTimeout(() => twoFactorRef.current?.scrollIntoView?.({ block: "center" }), 150);
+    return () => window.clearTimeout(id);
+  }, [hash]);
+
   // ── Handlers ─────────────────────────────────────────────────────────────
 
   const handleSave = async (values: PersonalInfoValues) => {
@@ -122,7 +133,6 @@ export default function AdminProfile() {
       firstName: values.firstName.trim() || undefined,
       lastName: values.lastName.trim() || undefined,
       phone: values.phone?.replace(/[\s()-]/g, "") || undefined,
-      avatarUrl: avatarUrl || undefined,
     });
   };
 
@@ -131,9 +141,9 @@ export default function AdminProfile() {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const readUrl = await uploadAvatar(file);
+        const { readUrl, avatarKey } = await uploadAvatar(file);
         // A refused save resolves with success: false; only show the new photo when it was kept.
-        const saved = await saveProfile({ avatarUrl: readUrl });
+        const saved = await saveProfile({ avatarKey });
         if (saved.success) setAvatarUrl(readUrl);
       } catch {
         // error toast already shown by the hooks
@@ -147,7 +157,7 @@ export default function AdminProfile() {
 
   const handleRemovePhoto = async () => {
     try {
-      const saved = await saveProfile({ avatarUrl: "" });
+      const saved = await saveProfile({ avatarKey: "" });
       if (saved.success) setAvatarUrl("");
     } catch {
       // error toast already shown by the hook
@@ -192,7 +202,7 @@ export default function AdminProfile() {
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/png,image/webp"
         className="hidden"
         onChange={handleAvatarFileChange}
       />
@@ -215,7 +225,7 @@ export default function AdminProfile() {
       </div>
 
       {/* Tabs */}
-      <Tabs defaultValue="personal" className="space-y-6">
+      <Tabs defaultValue={initialTab} className="space-y-6">
         <TabsList className="grid w-full grid-cols-2 bg-muted p-1 rounded-lg max-w-md">
           <TabsTrigger value="personal" className="flex items-center gap-2 body-small">
             <User className="h-4 w-4" />
@@ -275,7 +285,7 @@ export default function AdminProfile() {
                       </Button>
                     )}
                     <p className="caption-small text-muted-foreground">
-                      JPG, PNG or GIF. Max 5MB.
+                      JPG, PNG or WebP. Max 5MB.
                     </p>
                   </div>
                 </div>
@@ -485,10 +495,12 @@ export default function AdminProfile() {
             </div>
 
             {/* Two-Factor Authentication (admin operations: app or email codes) */}
-            <AdminTwoFactorCard
-              initialMethod={profile?.twoFactorMethod}
-              onChanged={() => void fetchProfile()}
-            />
+            <div id="two-factor" ref={twoFactorRef} className="scroll-mt-24">
+              <AdminTwoFactorCard
+                initialMethod={profile?.twoFactorMethod}
+                onChanged={() => void fetchProfile()}
+              />
+            </div>
           </div>
         </TabsContent>
       </Tabs>

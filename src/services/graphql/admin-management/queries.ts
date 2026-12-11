@@ -75,6 +75,7 @@ const LIST_ADMINS = /* GraphQL */ `
           roleDefinitionId
         }
         permissions
+        twoFactorMethod
       }
       total
       page

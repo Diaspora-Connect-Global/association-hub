@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { IdleSessionDialog } from "@/components/auth/IdleSessionDialog";
+import { TwoFactorRecommendationModal } from "@/components/auth/TwoFactorRecommendationModal";
 import { clearAdminSession, useAdminAuthStore } from "@/stores/adminAuthStore";
 
 export function RequireAdminAuth() {
@@ -29,6 +30,7 @@ export function RequireAdminAuth() {
     <>
       <Outlet />
       <IdleSessionDialog />
+      <TwoFactorRecommendationModal />
     </>
   );
 }

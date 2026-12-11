@@ -294,6 +294,9 @@ export const useUpdateAdminPassword = () => {
   return { changePassword, loading, error };
 };
 
+const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
+
 export const useAdminAvatarUpload = () => {
   const { toast } = useToast();
   const t = useT();
@@ -301,11 +304,14 @@ export const useAdminAvatarUpload = () => {
   const [error, setError] = useState<string | null>(null);
 
   const uploadAvatar = useCallback(
-    async (file: File): Promise<string> => {
+    async (file: File): Promise<{ readUrl: string; avatarKey: string }> => {
       setUploading(true);
       setError(null);
       try {
-        const { uploadUrl, readUrl } = await requestAdminAvatarUploadUrl(file.name, file.type);
+        // Check type and size before asking for a URL: the server re-checks, this saves a round trip.
+        if (!AVATAR_TYPES.includes(file.type)) throw new Error(t.avatarTypeInvalid);
+        if (file.size > AVATAR_MAX_BYTES) throw new Error(t.avatarTooLarge);
+        const { uploadUrl, readUrl, avatarKey } = await requestAdminAvatarUploadUrl(file.name, file.type);
         // The gateway signs this URL over content-type + cache-control; send
         // exactly the headers it lists or storage answers 400.
         const res = await fetch(uploadUrl, {
@@ -316,7 +322,7 @@ export const useAdminAvatarUpload = () => {
         if (!res.ok) {
           throw new Error(t.avatarUploadFailed);
         }
-        return readUrl;
+        return { readUrl, avatarKey };
       } catch (err) {
         const msg = graphqlErrorMessage(err, t.avatarUploadFailed);
         setError(msg);

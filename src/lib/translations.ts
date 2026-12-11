@@ -1057,6 +1057,26 @@ type TranslationKeys = {
   uploadStartFailed: string;
   passwordUpdateFailed: string;
   avatarUploadFailed: string;
+  avatarTypeInvalid: string;
+  avatarTooLarge: string;
+  twoFactorPromptTitle: string;
+  twoFactorPromptBody: string;
+  twoFactorPromptTurnOn: string;
+  twoFactorPromptLater: string;
+  adminsColTwoStep: string;
+  adminsTwoStepOn: string;
+  adminsTwoStepOff: string;
+  adminsResetTwoStep: string;
+  adminsResetTwoStepTitle: string;
+  adminsResetTwoStepBody: string;
+  adminsResetTwoStepReason: string;
+  adminsResetTwoStepConfirm: string;
+  adminsResetTwoStepDone: string;
+  adminsResetTwoStepNotFound: string;
+  adminsResetTwoStepNotAllowed: string;
+  adminsResetTwoStepSelf: string;
+  adminsResetTwoStepRateLimited: string;
+  adminsResetTwoStepFailed: string;
   twoFactorEnableFailed: string;
   twoFactorVerifyFailed: string;
   twoFactorDisableFailed: string;
@@ -2328,6 +2348,26 @@ const translations: Record<Language, TranslationKeys> = {
     uploadStartFailed: "Couldn't start the upload.",
     passwordUpdateFailed: "Couldn't update your password.",
     avatarUploadFailed: "Couldn't upload the photo.",
+    avatarTypeInvalid: "Use a JPG, PNG or WebP photo.",
+    avatarTooLarge: "The photo is too large. The limit is 5 MB.",
+    twoFactorPromptTitle: "Protect your admin account",
+    twoFactorPromptBody: "Two-step verification adds a second check when you sign in, so a stolen password alone cannot open this console. It takes about a minute to set up.",
+    twoFactorPromptTurnOn: "Turn on two-step verification",
+    twoFactorPromptLater: "Remind me later",
+    adminsColTwoStep: "Two-step",
+    adminsTwoStepOn: "Two-step on",
+    adminsTwoStepOff: "Two-step off",
+    adminsResetTwoStep: "Reset two-step verification",
+    adminsResetTwoStepTitle: "Reset two-step verification?",
+    adminsResetTwoStepBody: "This turns off two-step verification for this admin. They will sign in with their password only, and should set it up again from their profile.",
+    adminsResetTwoStepReason: "Reason (optional)",
+    adminsResetTwoStepConfirm: "Reset two-step",
+    adminsResetTwoStepDone: "Two-step verification was reset.",
+    adminsResetTwoStepNotFound: "That admin could not be found.",
+    adminsResetTwoStepNotAllowed: "You are not allowed to reset this admin's two-step verification.",
+    adminsResetTwoStepSelf: "You cannot reset your own two-step verification here. Use your profile.",
+    adminsResetTwoStepRateLimited: "Too many attempts. Try again in a few minutes.",
+    adminsResetTwoStepFailed: "Could not reset two-step verification.",
     twoFactorEnableFailed: "Couldn't start two-factor setup.",
     twoFactorVerifyFailed: "Couldn't verify the code.",
     twoFactorDisableFailed: "Couldn't turn off two-factor authentication.",
@@ -3597,6 +3637,26 @@ const translations: Record<Language, TranslationKeys> = {
     uploadStartFailed: "Impossible de démarrer l’envoi.",
     passwordUpdateFailed: "Impossible de mettre à jour votre mot de passe.",
     avatarUploadFailed: "Impossible d’envoyer la photo.",
+    avatarTypeInvalid: "Utilisez une photo JPG, PNG ou WebP.",
+    avatarTooLarge: "La photo est trop volumineuse. La limite est de 5 Mo.",
+    twoFactorPromptTitle: "Protégez votre compte administrateur",
+    twoFactorPromptBody: "La vérification en deux étapes ajoute un second contrôle à la connexion : un mot de passe volé ne suffit plus pour ouvrir cette console. La configuration prend environ une minute.",
+    twoFactorPromptTurnOn: "Activer la vérification en deux étapes",
+    twoFactorPromptLater: "Me le rappeler plus tard",
+    adminsColTwoStep: "Deux étapes",
+    adminsTwoStepOn: "Deux étapes activées",
+    adminsTwoStepOff: "Deux étapes désactivées",
+    adminsResetTwoStep: "Réinitialiser la vérification en deux étapes",
+    adminsResetTwoStepTitle: "Réinitialiser la vérification en deux étapes ?",
+    adminsResetTwoStepBody: "Cela désactive la vérification en deux étapes pour cet administrateur. Il se connectera avec son mot de passe seul et devra la configurer à nouveau depuis son profil.",
+    adminsResetTwoStepReason: "Motif (facultatif)",
+    adminsResetTwoStepConfirm: "Réinitialiser",
+    adminsResetTwoStepDone: "La vérification en deux étapes a été réinitialisée.",
+    adminsResetTwoStepNotFound: "Cet administrateur est introuvable.",
+    adminsResetTwoStepNotAllowed: "Vous n’êtes pas autorisé à réinitialiser la vérification en deux étapes de cet administrateur.",
+    adminsResetTwoStepSelf: "Vous ne pouvez pas réinitialiser votre propre vérification ici. Utilisez votre profil.",
+    adminsResetTwoStepRateLimited: "Trop de tentatives. Réessayez dans quelques minutes.",
+    adminsResetTwoStepFailed: "Impossible de réinitialiser la vérification en deux étapes.",
     twoFactorEnableFailed: "Impossible de lancer la configuration de la double authentification.",
     twoFactorVerifyFailed: "Impossible de vérifier le code.",
     twoFactorDisableFailed: "Impossible de désactiver la double authentification.",
@@ -4866,6 +4926,26 @@ const translations: Record<Language, TranslationKeys> = {
     uploadStartFailed: "Der Upload konnte nicht gestartet werden.",
     passwordUpdateFailed: "Ihr Passwort konnte nicht aktualisiert werden.",
     avatarUploadFailed: "Das Foto konnte nicht hochgeladen werden.",
+    avatarTypeInvalid: "Verwenden Sie ein JPG-, PNG- oder WebP-Foto.",
+    avatarTooLarge: "Das Foto ist zu groß. Das Limit beträgt 5 MB.",
+    twoFactorPromptTitle: "Schützen Sie Ihr Administratorkonto",
+    twoFactorPromptBody: "Die Bestätigung in zwei Schritten fügt der Anmeldung eine zweite Prüfung hinzu, sodass ein gestohlenes Passwort allein diese Konsole nicht öffnet. Die Einrichtung dauert etwa eine Minute.",
+    twoFactorPromptTurnOn: "Bestätigung in zwei Schritten aktivieren",
+    twoFactorPromptLater: "Später erinnern",
+    adminsColTwoStep: "Zwei Schritte",
+    adminsTwoStepOn: "Zwei Schritte aktiv",
+    adminsTwoStepOff: "Zwei Schritte aus",
+    adminsResetTwoStep: "Bestätigung in zwei Schritten zurücksetzen",
+    adminsResetTwoStepTitle: "Bestätigung in zwei Schritten zurücksetzen?",
+    adminsResetTwoStepBody: "Dadurch wird die Bestätigung in zwei Schritten für diesen Administrator ausgeschaltet. Er meldet sich nur noch mit dem Passwort an und sollte sie in seinem Profil neu einrichten.",
+    adminsResetTwoStepReason: "Grund (optional)",
+    adminsResetTwoStepConfirm: "Zurücksetzen",
+    adminsResetTwoStepDone: "Die Bestätigung in zwei Schritten wurde zurückgesetzt.",
+    adminsResetTwoStepNotFound: "Dieser Administrator wurde nicht gefunden.",
+    adminsResetTwoStepNotAllowed: "Sie dürfen die Bestätigung in zwei Schritten dieses Administrators nicht zurücksetzen.",
+    adminsResetTwoStepSelf: "Sie können Ihre eigene Bestätigung hier nicht zurücksetzen. Nutzen Sie Ihr Profil.",
+    adminsResetTwoStepRateLimited: "Zu viele Versuche. Versuchen Sie es in einigen Minuten erneut.",
+    adminsResetTwoStepFailed: "Die Bestätigung in zwei Schritten konnte nicht zurückgesetzt werden.",
     twoFactorEnableFailed: "Die Einrichtung der Zwei-Faktor-Authentifizierung konnte nicht gestartet werden.",
     twoFactorVerifyFailed: "Der Code konnte nicht überprüft werden.",
     twoFactorDisableFailed: "Die Zwei-Faktor-Authentifizierung konnte nicht deaktiviert werden.",
@@ -6122,6 +6202,26 @@ const translations: Record<Language, TranslationKeys> = {
     uploadStartFailed: "No se pudo iniciar la subida.",
     passwordUpdateFailed: "No se pudo actualizar tu contraseña.",
     avatarUploadFailed: "No se pudo subir la foto.",
+    avatarTypeInvalid: "Usa una foto JPG, PNG o WebP.",
+    avatarTooLarge: "La foto es demasiado grande. El límite es de 5 MB.",
+    twoFactorPromptTitle: "Protege tu cuenta de administrador",
+    twoFactorPromptBody: "La verificación en dos pasos añade una segunda comprobación al iniciar sesión, de modo que una contraseña robada no basta para abrir esta consola. Se configura en un minuto aproximadamente.",
+    twoFactorPromptTurnOn: "Activar la verificación en dos pasos",
+    twoFactorPromptLater: "Recordármelo más tarde",
+    adminsColTwoStep: "Dos pasos",
+    adminsTwoStepOn: "Dos pasos activados",
+    adminsTwoStepOff: "Dos pasos desactivados",
+    adminsResetTwoStep: "Restablecer la verificación en dos pasos",
+    adminsResetTwoStepTitle: "¿Restablecer la verificación en dos pasos?",
+    adminsResetTwoStepBody: "Esto desactiva la verificación en dos pasos de este administrador. Iniciará sesión solo con su contraseña y deberá configurarla de nuevo desde su perfil.",
+    adminsResetTwoStepReason: "Motivo (opcional)",
+    adminsResetTwoStepConfirm: "Restablecer",
+    adminsResetTwoStepDone: "Se restableció la verificación en dos pasos.",
+    adminsResetTwoStepNotFound: "No se encontró a ese administrador.",
+    adminsResetTwoStepNotAllowed: "No tienes permiso para restablecer la verificación en dos pasos de este administrador.",
+    adminsResetTwoStepSelf: "No puedes restablecer tu propia verificación aquí. Usa tu perfil.",
+    adminsResetTwoStepRateLimited: "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+    adminsResetTwoStepFailed: "No se pudo restablecer la verificación en dos pasos.",
     twoFactorEnableFailed: "No se pudo iniciar la configuración de la verificación en dos pasos.",
     twoFactorVerifyFailed: "No se pudo verificar el código.",
     twoFactorDisableFailed: "No se pudo desactivar la verificación en dos pasos.",
@@ -7388,6 +7488,26 @@ const translations: Record<Language, TranslationKeys> = {
     uploadStartFailed: "Impossibile avviare il caricamento.",
     passwordUpdateFailed: "Impossibile aggiornare la password.",
     avatarUploadFailed: "Impossibile caricare la foto.",
+    avatarTypeInvalid: "Usa una foto JPG, PNG o WebP.",
+    avatarTooLarge: "La foto è troppo grande. Il limite è 5 MB.",
+    twoFactorPromptTitle: "Proteggi il tuo account amministratore",
+    twoFactorPromptBody: "La verifica in due passaggi aggiunge un secondo controllo all’accesso, così una password rubata da sola non apre questa console. La configurazione richiede circa un minuto.",
+    twoFactorPromptTurnOn: "Attiva la verifica in due passaggi",
+    twoFactorPromptLater: "Ricordamelo più tardi",
+    adminsColTwoStep: "Due passaggi",
+    adminsTwoStepOn: "Due passaggi attivi",
+    adminsTwoStepOff: "Due passaggi disattivati",
+    adminsResetTwoStep: "Reimposta la verifica in due passaggi",
+    adminsResetTwoStepTitle: "Reimpostare la verifica in due passaggi?",
+    adminsResetTwoStepBody: "Questo disattiva la verifica in due passaggi per questo amministratore. Accederà solo con la password e dovrà configurarla di nuovo dal suo profilo.",
+    adminsResetTwoStepReason: "Motivo (facoltativo)",
+    adminsResetTwoStepConfirm: "Reimposta",
+    adminsResetTwoStepDone: "La verifica in due passaggi è stata reimpostata.",
+    adminsResetTwoStepNotFound: "Amministratore non trovato.",
+    adminsResetTwoStepNotAllowed: "Non hai il permesso di reimpostare la verifica in due passaggi di questo amministratore.",
+    adminsResetTwoStepSelf: "Non puoi reimpostare qui la tua verifica. Usa il tuo profilo.",
+    adminsResetTwoStepRateLimited: "Troppi tentativi. Riprova tra qualche minuto.",
+    adminsResetTwoStepFailed: "Impossibile reimpostare la verifica in due passaggi.",
     twoFactorEnableFailed: "Impossibile avviare la configurazione dell’autenticazione a due fattori.",
     twoFactorVerifyFailed: "Impossibile verificare il codice.",
     twoFactorDisableFailed: "Impossibile disattivare l’autenticazione a due fattori.",

@@ -4,6 +4,10 @@ const graphqlEndpoint = import.meta.env.VITE_GRAPHQL_ENDPOINT ?? "/graphql";
 
 let client: GraphQLClient | null = null;
 
+/** The gateway's own refresh mutation; it routes admin refresh tokens to admin refresh. */
+export const REFRESH_TOKEN_MUTATION =
+  "mutation RefreshToken($refreshToken: String!) { refreshToken(refreshToken: $refreshToken) { success accessToken refreshToken } }";
+
 /** Shared single-flight refresh of the initialised client, for the idle-session hook. */
 let activeRefresh: (() => Promise<string | null>) | null = null;
 let lastRefreshTransient = false;
@@ -67,7 +71,7 @@ export function createGraphQLClient(options: GraphQLClientOptions = {}): GraphQL
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             query:
-              "mutation RefreshAdminToken($refreshToken: String!) { refreshAdminToken(refreshToken: $refreshToken) { success accessToken refreshToken } }",
+              REFRESH_TOKEN_MUTATION,
             variables: { refreshToken },
           }),
         });
@@ -75,7 +79,7 @@ export function createGraphQLClient(options: GraphQLClientOptions = {}): GraphQL
         const payload = (await response.json()) as {
           errors?: Array<{ extensions?: { code?: string } }>;
           data?: {
-            refreshAdminToken?: {
+            refreshToken?: {
               success?: boolean;
               accessToken?: string | null;
               refreshToken?: string | null;
@@ -83,7 +87,7 @@ export function createGraphQLClient(options: GraphQLClientOptions = {}): GraphQL
           };
         };
 
-        const refreshed = payload?.data?.refreshAdminToken;
+        const refreshed = payload?.data?.refreshToken;
         if (refreshed?.success && refreshed.accessToken) {
           onAuthRefresh?.(refreshed.accessToken, refreshed.refreshToken ?? null);
           return refreshed.accessToken;
@@ -119,7 +123,7 @@ export function createGraphQLClient(options: GraphQLClientOptions = {}): GraphQL
           const payload = await response.clone().json();
           const hasRetried = headers.get("x-auth-retried") === "1";
           const bodyText = typeof init?.body === "string" ? init.body : "";
-          const isRefreshOperation = bodyText.includes("refreshAdminToken");
+          const isRefreshOperation = bodyText.includes("refreshToken(");
           const hasUnauthenticatedError = Array.isArray(payload?.errors)
             ? payload.errors.some(
                 (error: { extensions?: { code?: string } }) =>

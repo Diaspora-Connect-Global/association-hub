@@ -32,6 +32,9 @@ describe("association forgot password uses the admin-only reset", () => {
     await screen.findByLabelText(/one-time code/i);
     expect(requestReset).toHaveBeenCalledWith("ada@example.org");
     expect(screen.getByRole("status").textContent).toMatch(/if an admin account uses this email, we've sent a code/i);
+    // The description names the typed address, never the raw placeholder.
+    expect(document.body.textContent).toContain("sent to ada@example.org");
+    expect(document.body.textContent).not.toContain("{{email}}");
   });
 
   it("completes with resetAdminPassword (email, code, new password)", async () => {

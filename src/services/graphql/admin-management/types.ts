@@ -21,6 +21,8 @@ export interface AdminAccount {
   adminType: string;
   roles: AdminRoleAssignment[];
   permissions: string[];
+  /** "NONE" | "EMAIL" | "TOTP"; absent on responses that do not ask for it. */
+  twoFactorMethod?: string | null;
 }
 
 export interface GetAdminByIdResponse {

@@ -15,7 +15,7 @@ const stable = vi.hoisted(() => ({
     },
     loading: false, error: null, fetchProfile: () => {},
   },
-  avatar: { uploading: false, error: null, uploadAvatar: () => {} },
+  avatar: { uploading: false, error: null, uploadAvatar: vi.fn() },
 }));
 vi.mock("@/hooks/adminProfile", () => ({
   useGetCurrentAdmin: () => stable.current,
@@ -73,7 +73,7 @@ describe("association admin profile", () => {
     fireEvent.click(screen.getByRole("button", { name: /save changes/i }));
     await waitFor(() => expect(saveProfile).toHaveBeenCalled());
     expect(saveProfile).toHaveBeenCalledWith({
-      firstName: "Ada", lastName: "Mensah", phone: "+233201234567", avatarUrl: undefined,
+      firstName: "Ada", lastName: "Mensah", phone: "+233201234567",
     });
   });
 
@@ -89,6 +89,40 @@ describe("association admin profile", () => {
     renderPage();
     fireEvent.mouseDown(screen.getByRole("tab", { name: /security/i }), { button: 0 });
     expect(screen.getByTestId("two-factor-card").textContent).toBe("EMAIL");
+  });
+
+  describe("profile photo", () => {
+    const pick = () => {
+      const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+      const file = new File(["x"], "me.png", { type: "image/png" });
+      fireEvent.change(input, { target: { files: [file] } });
+    };
+
+    it("saves the key from the upload and previews the read URL", async () => {
+      stable.avatar.uploadAvatar.mockResolvedValue({ readUrl: "https://files.example/read", avatarKey: "k/1.png" });
+      renderPage();
+      pick();
+      await waitFor(() => expect(saveProfile).toHaveBeenCalledWith({ avatarKey: "k/1.png" }));
+      expect(JSON.stringify(saveProfile.mock.calls)).not.toContain("avatarUrl");
+      await screen.findByRole("button", { name: /remove photo/i });
+    });
+
+    it("does not show a photo the server refused to keep", async () => {
+      stable.avatar.uploadAvatar.mockResolvedValue({ readUrl: "https://files.example/read", avatarKey: "k/1.png" });
+      saveProfile.mockResolvedValue({ success: false });
+      renderPage();
+      pick();
+      await waitFor(() => expect(saveProfile).toHaveBeenCalled());
+      expect(screen.queryByRole("button", { name: /remove photo/i })).toBeNull();
+    });
+
+    it("removing the photo sends an empty avatarKey", async () => {
+      stable.avatar.uploadAvatar.mockResolvedValue({ readUrl: "https://files.example/read", avatarKey: "k/1.png" });
+      renderPage();
+      pick();
+      fireEvent.click(await screen.findByRole("button", { name: /remove photo/i }));
+      await waitFor(() => expect(saveProfile).toHaveBeenLastCalledWith({ avatarKey: "" }));
+    });
   });
 
   describe("password change", () => {

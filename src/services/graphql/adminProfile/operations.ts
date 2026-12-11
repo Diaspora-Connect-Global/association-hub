@@ -167,6 +167,7 @@ const REQUEST_ADMIN_AVATAR_UPLOAD_URL = /* GraphQL */ `
     requestAdminAvatarUploadUrl(filename: $filename, contentType: $contentType) {
       uploadUrl
       readUrl
+      avatarKey
     }
   }
 `;
@@ -174,6 +175,8 @@ const REQUEST_ADMIN_AVATAR_UPLOAD_URL = /* GraphQL */ `
 export interface AdminAvatarUploadUrlResponse {
   uploadUrl: string;
   readUrl: string;
+  /** Private object key; saved with updateAdminProfile({ avatarKey }) once the PUT worked. */
+  avatarKey: string;
 }
 
 interface RequestAdminAvatarUploadUrlResult {

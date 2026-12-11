@@ -41,9 +41,9 @@ const ADMIN_LOGIN = /* GraphQL */ `
   }
 `;
 
-const REFRESH_ADMIN_TOKEN = /* GraphQL */ `
-  mutation RefreshAdminToken($refreshToken: String!) {
-    refreshAdminToken(refreshToken: $refreshToken) {
+export const REFRESH_ADMIN_TOKEN_QUERY = /* GraphQL */ `
+  mutation RefreshToken($refreshToken: String!) {
+    refreshToken(refreshToken: $refreshToken) {
       success
       accessToken
       refreshToken
@@ -64,7 +64,7 @@ interface RefreshAdminTokenVariables {
 }
 
 interface RefreshAdminTokenResult {
-  refreshAdminToken: RefreshAdminTokenResponse;
+  refreshToken: RefreshAdminTokenResponse;
 }
 
 export async function adminLogin(input: AdminLoginInput): Promise<AdminLoginResponse> {
@@ -78,10 +78,10 @@ export async function adminLogin(input: AdminLoginInput): Promise<AdminLoginResp
 export async function refreshAdminToken(refreshToken: string): Promise<RefreshAdminTokenResponse> {
   const client = getGraphQLClient();
   const data = await client.request<RefreshAdminTokenResult, RefreshAdminTokenVariables>(
-    REFRESH_ADMIN_TOKEN,
+    REFRESH_ADMIN_TOKEN_QUERY,
     { refreshToken }
   );
-  return data.refreshAdminToken;
+  return data.refreshToken;
 }
 
 const COMPLETE_ADMIN_TWO_FACTOR_LOGIN = /* GraphQL */ `

@@ -21,7 +21,8 @@ export interface UpdateAdminProfileInput {
   firstName?: string;
   lastName?: string;
   phone?: string;
-  avatarUrl?: string;
+  /** Key from requestAdminAvatarUploadUrl; "" removes the photo. */
+  avatarKey?: string;
 }
 
 export interface CommonResponse {

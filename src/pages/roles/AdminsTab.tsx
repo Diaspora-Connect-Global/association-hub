@@ -8,6 +8,7 @@ import {
   X,
   AlertCircle,
   MoreHorizontal,
+  ShieldOff,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,11 +64,14 @@ import {
   assignAdminRole,
   revokeAdminRole,
   updateAdminStatus,
+  resetAdminTwoFactor,
   type AdminAccount,
   type AdminRoleAssignment,
   type RoleDefinition,
 } from "@/services/graphql/admin-management";
 import { graphqlErrorMessage, safeServerMessage } from "@/lib/graphqlErrors";
+import { adminErrorCode } from "@/lib/adminSecurityErrors";
+import { Textarea } from "@/components/ui/textarea";
 
 interface AdminsTabProps {
   associationId: string;
@@ -107,8 +111,109 @@ function upsertAdmin(list: AdminAccount[], admin: AdminAccount): AdminAccount[] 
   const idx = list.findIndex((a) => a.id === admin.id);
   if (idx === -1) return [admin, ...list];
   const next = [...list];
-  next[idx] = admin;
+  // getAdminById does not carry the two-step field: keep what the list already knew.
+  next[idx] = { ...admin, twoFactorMethod: admin.twoFactorMethod ?? list[idx].twoFactorMethod };
   return next;
+}
+
+/** True when the admin has two-step verification (EMAIL or TOTP). */
+function twoStepOn(admin: AdminAccount): boolean {
+  return admin.twoFactorMethod === "EMAIL" || admin.twoFactorMethod === "TOTP";
+}
+
+const RESET_REASON_MAX = 500;
+
+interface ResetTwoStepDialogProps {
+  admin: AdminAccount | null;
+  onOpenChange: (open: boolean) => void;
+  onReset: (adminId: string, method: string) => void;
+}
+
+/** Confirms, then turns off another admin's two-step verification. Shows the email, never an id. */
+export function ResetTwoStepDialog({ admin, onOpenChange, onReset }: ResetTwoStepDialogProps) {
+  const t = useT();
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const messageFor = (err: unknown): string => {
+    switch (adminErrorCode(err)) {
+      case "ADMIN_NOT_FOUND":
+        return t.adminsResetTwoStepNotFound;
+      case "ADMIN_NOT_ALLOWED":
+        return t.adminsResetTwoStepNotAllowed;
+      case "ADMIN_CANNOT_RESET_SELF":
+        return t.adminsResetTwoStepSelf;
+      case "RATE_LIMITED":
+        return t.adminsResetTwoStepRateLimited;
+      default:
+        return t.adminsResetTwoStepFailed;
+    }
+  };
+
+  const close = (open: boolean) => {
+    if (busy) return;
+    if (!open) {
+      setReason("");
+      setError(null);
+    }
+    onOpenChange(open);
+  };
+
+  const confirm = async () => {
+    if (!admin) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await resetAdminTwoFactor(admin.id, reason);
+      toast({ title: t.adminsResetTwoStepDone });
+      onReset(admin.id, result?.method ?? "NONE");
+      setReason("");
+      onOpenChange(false);
+    } catch (err) {
+      setError(messageFor(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Dialog open={!!admin} onOpenChange={close}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{t.adminsResetTwoStepTitle}</DialogTitle>
+          <DialogDescription>
+            {admin?.email}. {t.adminsResetTwoStepBody}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-2">
+          <Label htmlFor="reset-two-step-reason">{t.adminsResetTwoStepReason}</Label>
+          <Textarea
+            id="reset-two-step-reason"
+            value={reason}
+            maxLength={RESET_REASON_MAX}
+            rows={3}
+            onChange={(e) => setReason(e.target.value)}
+            disabled={busy}
+          />
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <DialogFooter>
+          <Button variant="outline" onClick={() => close(false)} disabled={busy}>
+            {t.cancel}
+          </Button>
+          <Button variant="destructive" onClick={confirm} disabled={busy}>
+            {busy && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+            {t.adminsResetTwoStepConfirm}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 export function AdminsTab({ associationId, canManageAccounts = true }: AdminsTabProps) {
@@ -135,6 +240,12 @@ export function AdminsTab({ associationId, canManageAccounts = true }: AdminsTab
 
   const [createOpen, setCreateOpen] = useState(false);
   const [assignTarget, setAssignTarget] = useState<AdminAccount | null>(null);
+  const [resetTarget, setResetTarget] = useState<AdminAccount | null>(null);
+
+  // Only an association owner may reset another admin's two-step verification.
+  const isOwner = jwt?.role === "ASSOCIATION_ADMIN";
+  const isOwnRow = (admin: AdminAccount) =>
+    admin.id === authAdmin?.id || (!!jwt?.sub && admin.id === jwt.sub);
 
   // Role definitions for this association. Used to (a) offer custom roles in the
   // assign dialog and (b) resolve custom-role names when displaying assignments.
@@ -331,6 +442,7 @@ export function AdminsTab({ associationId, canManageAccounts = true }: AdminsTab
                 <TableHead className="w-40">{t.adminsColType}</TableHead>
                 <TableHead>{t.adminsColRoles}</TableHead>
                 <TableHead className="w-24">{t.adminsColStatus}</TableHead>
+                <TableHead className="w-32">{t.adminsColTwoStep}</TableHead>
                 <TableHead className="w-16" />
               </TableRow>
             </TableHeader>
@@ -391,6 +503,13 @@ export function AdminsTab({ associationId, canManageAccounts = true }: AdminsTab
                       </Badge>
                     </TableCell>
                     <TableCell>
+                      {admin.twoFactorMethod ? (
+                        <Badge variant={twoStepOn(admin) ? "default" : "outline"} className="font-normal">
+                          {twoStepOn(admin) ? t.adminsTwoStepOn : t.adminsTwoStepOff}
+                        </Badge>
+                      ) : null}
+                    </TableCell>
+                    <TableCell>
                       {canManageAccounts && (
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
@@ -422,6 +541,15 @@ export function AdminsTab({ associationId, canManageAccounts = true }: AdminsTab
                             <UserCog className="h-4 w-4 mr-2" />
                             {isActive ? t.adminsDeactivate : t.adminsActivate}
                           </DropdownMenuItem>
+                          {isOwner && twoStepOn(admin) && !isOwnRow(admin) && (
+                            <DropdownMenuItem
+                              onClick={() => setResetTarget(admin)}
+                              className="text-foreground"
+                            >
+                              <ShieldOff className="h-4 w-4 mr-2" />
+                              {t.adminsResetTwoStep}
+                            </DropdownMenuItem>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                       )}
@@ -441,6 +569,16 @@ export function AdminsTab({ associationId, canManageAccounts = true }: AdminsTab
         roleTypes={assignableRoleTypes}
         customRoles={roleDefs}
         onCreated={(admin) => setAdmins((prev) => upsertAdmin(prev, admin))}
+      />
+
+      <ResetTwoStepDialog
+        admin={resetTarget}
+        onOpenChange={(open) => {
+          if (!open) setResetTarget(null);
+        }}
+        onReset={(adminId, method) =>
+          setAdmins((prev) => prev.map((a) => (a.id === adminId ? { ...a, twoFactorMethod: method } : a)))
+        }
       />
 
       <AssignRoleDialog

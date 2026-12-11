@@ -161,3 +161,24 @@ export async function deleteRoleDefinition(roleId: string): Promise<boolean> {
   );
   return data.deleteRoleDefinition;
 }
+
+const RESET_ADMIN_TWO_FACTOR = /* GraphQL */ `
+  mutation ResetAdminTwoFactor($adminId: ID!, $reason: String) {
+    resetAdminTwoFactor(adminId: $adminId, reason: $reason) {
+      method
+    }
+  }
+`;
+
+/**
+ * Turns off another admin's two-step verification (an owner, for admins in their own scope).
+ * A refusal is a GraphQL error with extensions.code ADMIN_NOT_FOUND, ADMIN_NOT_ALLOWED,
+ * ADMIN_CANNOT_RESET_SELF or RATE_LIMITED.
+ */
+export async function resetAdminTwoFactor(adminId: string, reason?: string): Promise<{ method: string }> {
+  const data = await getGraphQLClient().request<
+    { resetAdminTwoFactor: { method: string } },
+    { adminId: string; reason?: string }
+  >(RESET_ADMIN_TWO_FACTOR, { adminId, reason: reason?.trim() || undefined });
+  return data.resetAdminTwoFactor;
+}
