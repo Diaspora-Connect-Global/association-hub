@@ -12,6 +12,8 @@ export interface AdminProfile {
   phone?: string;
   avatarUrl?: string;
   twoFactorEnabled: boolean;
+  /** "NONE" | "EMAIL" | "TOTP" */
+  twoFactorMethod: string;
   notificationPreferences: AdminNotificationPreferences;
 }
 

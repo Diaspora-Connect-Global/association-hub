@@ -30,6 +30,20 @@ export interface AdminLoginResponse {
   accessToken: string | null;
   refreshToken: string | null;
   admin: AdminUserInfo | null;
+  /** Password accepted, but a second step is needed: no tokens, no admin in this answer. */
+  requiresTwoFactor?: boolean | null;
+  /** "EMAIL" or "TOTP". */
+  twoFactorMethod?: string | null;
+  /** Opaque single-use challenge; only ever sent back to the two-factor mutations. */
+  twoFactorToken?: string | null;
+  /** Masked address the code was sent to (EMAIL only). */
+  twoFactorEmailMasked?: string | null;
+}
+
+export interface AdminTwoFactorCodeSent {
+  sent: boolean;
+  emailMasked?: string | null;
+  retryAfterSeconds: number;
 }
 
 export interface RefreshAdminTokenResponse {

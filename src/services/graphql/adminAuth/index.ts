@@ -1,7 +1,15 @@
-export { adminLogin, refreshAdminToken, forgotPassword, resetPassword } from "./operations";
+export {
+  adminLogin,
+  refreshAdminToken,
+  completeAdminTwoFactorLogin,
+  resendAdminTwoFactorLoginCode,
+  requestAdminPasswordReset,
+  resetAdminPassword,
+} from "./operations";
 export type {
   AdminLoginInput,
   AdminLoginResponse,
+  AdminTwoFactorCodeSent,
   RefreshAdminTokenResponse,
   AdminUserInfo,
   AdminRoleInfo,

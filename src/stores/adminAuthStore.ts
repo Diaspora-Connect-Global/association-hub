@@ -1,8 +1,12 @@
 import { onLocalSignOut, writeStoredActivity } from "@/lib/idleSessionChannel";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { adminLogin as adminLoginApi } from "@/services/graphql/adminAuth";
-import type { AdminUserInfo } from "@/services/graphql/adminAuth";
+import {
+  adminLogin as adminLoginApi,
+  completeAdminTwoFactorLogin,
+  resendAdminTwoFactorLoginCode,
+} from "@/services/graphql/adminAuth";
+import type { AdminLoginResponse, AdminTwoFactorCodeSent, AdminUserInfo } from "@/services/graphql/adminAuth";
 import { useAssociationAdminStore } from "@/stores/associationAdminStore";
 import { clearAllDrafts } from "@/lib/composerDraft";
 import { graphqlErrorMessage, safeServerMessage } from "@/lib/graphqlErrors";
@@ -68,6 +72,21 @@ function getTokenExpiry(token: string | null): number | null {
   return typeof exp === "number" ? exp * 1000 : null;
 }
 
+/** The password was right but a second step is needed; hold this only in component state. */
+export interface TwoFactorChallenge {
+  token: string;
+  method: "EMAIL" | "TOTP";
+  /** Masked address the code went to (EMAIL only). */
+  emailMasked: string | null;
+}
+
+export interface LoginResult {
+  success: boolean;
+  error?: string;
+  /** Set instead of a session when the account has two-step verification. */
+  twoFactor?: TwoFactorChallenge;
+}
+
 interface AdminAuthState {
   accessToken: string | null;
   refreshToken: string | null;
@@ -78,10 +97,70 @@ interface AdminAuthState {
   isLoading: boolean;
   error: string | null;
 
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  login: (email: string, password: string) => Promise<LoginResult>;
+  /** Second sign-in step; a wrong/expired code rejects with a ClientError carrying extensions.code. */
+  completeTwoFactor: (twoFactorToken: string, code: string) => Promise<LoginResult>;
+  resendTwoFactorCode: (twoFactorToken: string) => Promise<AdminTwoFactorCodeSent>;
   logout: () => void;
   setError: (error: string | null) => void;
   clearError: () => void;
+}
+
+type SetState = (partial: Partial<AdminAuthState>) => void;
+
+/** Stores a token-bearing sign-in answer (shared by the password and two-factor steps). */
+function finishSignIn(response: AdminLoginResponse, set: SetState): LoginResult {
+  if (response.success && response.admin?.isActive === false) {
+    const inactiveMessage = "Your account has been disabled. Contact the system administrator.";
+    set({ isLoading: false, error: inactiveMessage });
+    return { success: false, error: inactiveMessage };
+  }
+
+  const decodedJwt = decodeAdminJwt(response.accessToken ?? null);
+  const jwtScopeId = decodedJwt?.scopeId;
+  const jwtScopeType = decodedJwt?.scopeType;
+  const jwtRole = decodedJwt?.role;
+  const derivedAssociationId =
+    jwtScopeType === "ASSOCIATION" && jwtScopeId ? jwtScopeId : response.admin?.scopeId ?? null;
+
+  if (
+    response.success &&
+    response.accessToken &&
+    response.admin &&
+    response.admin.scopeType === "ASSOCIATION" &&
+    response.admin.isActive &&
+    derivedAssociationId &&
+    jwtScopeType === "ASSOCIATION" &&
+    jwtRole === "ASSOCIATION_ADMIN"
+  ) {
+    writeStoredActivity(Date.now()); // a fresh sign-in is activity (a stale value must not sign it straight out)
+    set({
+      accessToken: response.accessToken,
+      refreshToken: response.refreshToken ?? null,
+      admin: response.admin,
+      myAssociationId: derivedAssociationId,
+      tokenExpiresAt: getTokenExpiry(response.accessToken),
+      isAuthenticated: true,
+      isLoading: false,
+      error: null,
+    });
+    return { success: true };
+  }
+
+  const localReason =
+    response.admin?.scopeType && response.admin.scopeType !== "ASSOCIATION"
+      ? "This portal is restricted to association admin accounts."
+      : !response.admin?.isActive
+        ? "Your account has been disabled. Contact the system administrator."
+      : "Login failed";
+  // The server's own reason, unless it names an id.
+  const fallbackError = safeServerMessage(response.error ?? response.message, localReason);
+
+  set({
+    isLoading: false,
+    error: fallbackError,
+  });
+  return { success: false, error: fallbackError };
 }
 
 export const useAdminAuthStore = create<AdminAuthState>()(
@@ -101,63 +180,35 @@ export const useAdminAuthStore = create<AdminAuthState>()(
         try {
           const response = await adminLoginApi({ email, password });
 
-          if (response.success && response.admin?.isActive === false) {
-            const inactiveMessage = "Your account has been disabled. Contact the system administrator.";
-            set({ isLoading: false, error: inactiveMessage });
-            return { success: false, error: inactiveMessage };
+          if (response.requiresTwoFactor) {
+            // No tokens yet: nothing is stored.
+            set({ isLoading: false, error: null });
+            if (!response.twoFactorToken) return { success: false, error: "Login failed" };
+            return {
+              success: false,
+              twoFactor: {
+                token: response.twoFactorToken,
+                method: response.twoFactorMethod === "TOTP" ? "TOTP" : "EMAIL",
+                emailMasked: response.twoFactorEmailMasked ?? null,
+              },
+            };
           }
 
-          const decodedJwt = decodeAdminJwt(response.accessToken ?? null);
-          const jwtScopeId = decodedJwt?.scopeId;
-          const jwtScopeType = decodedJwt?.scopeType;
-          const jwtRole = decodedJwt?.role;
-          const derivedAssociationId =
-            jwtScopeType === "ASSOCIATION" && jwtScopeId ? jwtScopeId : response.admin?.scopeId ?? null;
-
-          if (
-            response.success &&
-            response.accessToken &&
-            response.admin &&
-            response.admin.scopeType === "ASSOCIATION" &&
-            response.admin.isActive &&
-            derivedAssociationId &&
-            jwtScopeType === "ASSOCIATION" &&
-            jwtRole === "ASSOCIATION_ADMIN"
-          ) {
-            writeStoredActivity(Date.now()); // a fresh sign-in is activity (a stale value must not sign it straight out)
-            set({
-              accessToken: response.accessToken,
-              refreshToken: response.refreshToken ?? null,
-              admin: response.admin,
-              myAssociationId: derivedAssociationId,
-              tokenExpiresAt: getTokenExpiry(response.accessToken),
-              isAuthenticated: true,
-              isLoading: false,
-              error: null,
-            });
-            return { success: true };
-          }
-
-          const localReason =
-            response.admin?.scopeType && response.admin.scopeType !== "ASSOCIATION"
-              ? "This portal is restricted to association admin accounts."
-              : !response.admin?.isActive
-                ? "Your account has been disabled. Contact the system administrator."
-              : "Login failed";
-          // The server's own reason, unless it names an id.
-          const fallbackError = safeServerMessage(response.error ?? response.message, localReason);
-
-          set({
-            isLoading: false,
-            error: fallbackError,
-          });
-          return { success: false, error: fallbackError };
+          return finishSignIn(response, set);
         } catch (err) {
           const message = graphqlErrorMessage(err, "Network error");
           set({ isLoading: false, error: message });
           return { success: false, error: message };
         }
       },
+
+      completeTwoFactor: async (twoFactorToken, code) => {
+        // Errors propagate to the step, which maps extensions.code to a message.
+        const response = await completeAdminTwoFactorLogin(twoFactorToken, code);
+        return finishSignIn(response, set);
+      },
+
+      resendTwoFactorCode: (twoFactorToken) => resendAdminTwoFactorLoginCode(twoFactorToken),
 
       logout: () => {
         set({

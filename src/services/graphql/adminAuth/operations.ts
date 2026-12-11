@@ -1,14 +1,22 @@
 import { getGraphQLClient } from "@/core/graphql-client";
-import type { AdminLoginInput, AdminLoginResponse, RefreshAdminTokenResponse } from "./types";
+import type {
+  AdminLoginInput,
+  AdminLoginResponse,
+  AdminTwoFactorCodeSent,
+  RefreshAdminTokenResponse,
+} from "./types";
 
-const ADMIN_LOGIN = /* GraphQL */ `
-  mutation AdminLogin($input: AdminLoginInput!) {
-    adminLogin(input: $input) {
+/** Selection set shared by adminLogin and completeAdminTwoFactorLogin (same response type). */
+const ADMIN_LOGIN_FIELDS = `
       success
       message
       error
       accessToken
       refreshToken
+      requiresTwoFactor
+      twoFactorMethod
+      twoFactorToken
+      twoFactorEmailMasked
       admin {
         id
         userId
@@ -23,6 +31,12 @@ const ADMIN_LOGIN = /* GraphQL */ `
           description
         }
       }
+`;
+
+const ADMIN_LOGIN = /* GraphQL */ `
+  mutation AdminLogin($input: AdminLoginInput!) {
+    adminLogin(input: $input) {
+      ${ADMIN_LOGIN_FIELDS}
     }
   }
 `;
@@ -70,36 +84,83 @@ export async function refreshAdminToken(refreshToken: string): Promise<RefreshAd
   return data.refreshAdminToken;
 }
 
-const FORGOT_PASSWORD = /* GraphQL */ `
-  mutation ForgotPassword($email: String!) {
-    forgotPassword(email: $email)
+const COMPLETE_ADMIN_TWO_FACTOR_LOGIN = /* GraphQL */ `
+  mutation CompleteAdminTwoFactorLogin($twoFactorToken: String!, $code: String!) {
+    completeAdminTwoFactorLogin(twoFactorToken: $twoFactorToken, code: $code) {
+      ${ADMIN_LOGIN_FIELDS}
+    }
   }
 `;
 
-const RESET_PASSWORD = /* GraphQL */ `
-  mutation ResetPassword($email: String!, $resetCode: String!, $newPassword: String!) {
-    resetPassword(email: $email, resetCode: $resetCode, newPassword: $newPassword)
+const RESEND_ADMIN_TWO_FACTOR_LOGIN_CODE = /* GraphQL */ `
+  mutation ResendAdminTwoFactorLoginCode($twoFactorToken: String!) {
+    resendAdminTwoFactorLoginCode(twoFactorToken: $twoFactorToken) {
+      sent
+      emailMasked
+      retryAfterSeconds
+    }
   }
 `;
 
-/** Sends a one-time reset code. The gateway answers with a status string, not an error. */
-export async function forgotPassword(email: string): Promise<string> {
-  const data = await getGraphQLClient().request<{ forgotPassword: string }, { email: string }>(
-    FORGOT_PASSWORD,
-    { email },
-  );
-  return data.forgotPassword;
+/** Second sign-in step. A refusal is a ClientError whose first error carries extensions.code. */
+export async function completeAdminTwoFactorLogin(
+  twoFactorToken: string,
+  code: string,
+): Promise<AdminLoginResponse> {
+  const data = await getGraphQLClient().request<
+    { completeAdminTwoFactorLogin: AdminLoginResponse },
+    { twoFactorToken: string; code: string }
+  >(COMPLETE_ADMIN_TWO_FACTOR_LOGIN, { twoFactorToken, code });
+  return data.completeAdminTwoFactorLogin;
 }
 
-/** Consumes the code and sets the password. Failure comes back as "Password reset failed: ...". */
-export async function resetPassword(input: {
-  email: string;
-  resetCode: string;
-  newPassword: string;
-}): Promise<string> {
+export async function resendAdminTwoFactorLoginCode(
+  twoFactorToken: string,
+): Promise<AdminTwoFactorCodeSent> {
   const data = await getGraphQLClient().request<
-    { resetPassword: string },
-    { email: string; resetCode: string; newPassword: string }
-  >(RESET_PASSWORD, input);
-  return data.resetPassword;
+    { resendAdminTwoFactorLoginCode: AdminTwoFactorCodeSent },
+    { twoFactorToken: string }
+  >(RESEND_ADMIN_TWO_FACTOR_LOGIN_CODE, { twoFactorToken });
+  return data.resendAdminTwoFactorLoginCode;
+}
+
+const REQUEST_ADMIN_PASSWORD_RESET = /* GraphQL */ `
+  mutation RequestAdminPasswordReset($email: String!) {
+    requestAdminPasswordReset(email: $email)
+  }
+`;
+
+const RESET_ADMIN_PASSWORD = /* GraphQL */ `
+  mutation ResetAdminPassword($email: String!, $code: String!, $newPassword: String!) {
+    resetAdminPassword(email: $email, code: $code, newPassword: $newPassword)
+  }
+`;
+
+/**
+ * Ask for an admin password-reset code by email. Admin accounts only (never the user account
+ * that may share the address). Always answers true, whether or not an admin uses the address;
+ * a throttled caller gets RATE_LIMITED.
+ */
+export async function requestAdminPasswordReset(email: string): Promise<boolean> {
+  const data = await getGraphQLClient().request<
+    { requestAdminPasswordReset: boolean },
+    { email: string }
+  >(REQUEST_ADMIN_PASSWORD_RESET, { email });
+  return data.requestAdminPasswordReset === true;
+}
+
+/**
+ * Consume the emailed code and set the password. A refusal is a GraphQL error whose
+ * extensions.code is ADMIN_RESET_CODE_INVALID, ADMIN_PASSWORD_WEAK or RATE_LIMITED.
+ */
+export async function resetAdminPassword(input: {
+  email: string;
+  code: string;
+  newPassword: string;
+}): Promise<boolean> {
+  const data = await getGraphQLClient().request<
+    { resetAdminPassword: boolean },
+    { email: string; code: string; newPassword: string }
+  >(RESET_ADMIN_PASSWORD, input);
+  return data.resetAdminPassword === true;
 }
