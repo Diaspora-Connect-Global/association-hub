@@ -9,12 +9,8 @@ import {
   getAssociationAdmins,
   updateAdminPassword,
   requestAdminAvatarUploadUrl,
-  enableTwoFactor,
-  verifyTwoFactor,
-  disableTwoFactor,
 } from "@/services/graphql/adminProfile/operations";
 import type { UpdateAdminProfileInput } from "@/services/graphql/adminProfile";
-import type { TwoFactorResponse } from "@/services/graphql/adminProfile/operations";
 import {
   getAssociationAvatarUploadUrl,
   getAssociationAnalytics,
@@ -31,6 +27,7 @@ import {
   safeServerMessage,
 } from "@/lib/graphqlErrors";
 import { useT } from "@/hooks/useT";
+import { adminSecurityMessage } from "@/lib/adminSecurityErrors";
 
 export const useGetCurrentAdmin = () => {
   const { toast } = useToast();
@@ -75,7 +72,7 @@ export const useUpdateAdminProfile = () => {
       }
     },
     onError: (err) => {
-      const message = graphqlErrorMessage(err, t.profileUpdateFailed);
+      const message = adminSecurityMessage(err, t, t.profileUpdateFailed);
       toast({ title: t.error, description: message, variant: "destructive" });
     },
   });
@@ -274,9 +271,8 @@ export const useUpdateAdminPassword = () => {
       setError(null);
       try {
         const result = await updateAdminPassword(currentPassword, newPassword);
-        if (result.success) {
-          toast({ title: "Success", description: safeServerMessage(result.message, "Password updated successfully") });
-        } else {
+        // The page announces success itself: it signs the admin out and asks for a new sign-in.
+        if (!result.success) {
           const msg = safeServerMessage(result.message, t.passwordUpdateFailed);
           setError(msg);
           toast({ title: t.error, description: msg, variant: "destructive" });
@@ -284,7 +280,7 @@ export const useUpdateAdminPassword = () => {
         return result;
       } catch (err) {
         // ClientError.message would echo the request — both passwords included.
-        const msg = graphqlErrorMessage(err, t.passwordUpdateFailed);
+        const msg = adminSecurityMessage(err, t, t.passwordUpdateFailed);
         setError(msg);
         toast({ title: t.error, description: msg, variant: "destructive" });
         throw err;
@@ -336,74 +332,6 @@ export const useAdminAvatarUpload = () => {
   return { uploadAvatar, uploading, error };
 };
 
-export const useEnableTwoFactor = () => {
-  const { toast } = useToast();
-  const t = useT();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const initEnable = useCallback(
-    async (method: "APP" | "SMS"): Promise<TwoFactorResponse> => {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await enableTwoFactor(method);
-        if (!result.success) {
-          const msg = safeServerMessage(result.message, t.twoFactorEnableFailed);
-          setError(msg);
-          toast({ title: t.error, description: msg, variant: "destructive" });
-        }
-        return result;
-      } catch (err) {
-        const msg = graphqlErrorMessage(err, t.twoFactorEnableFailed);
-        setError(msg);
-        toast({ title: t.error, description: msg, variant: "destructive" });
-        throw err;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [toast, t],
-  );
-
-  return { initEnable, loading, error };
-};
-
-export const useVerifyTwoFactor = () => {
-  const { toast } = useToast();
-  const t = useT();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const verifyCode = useCallback(
-    async (code: string): Promise<{ success: boolean; message?: string }> => {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await verifyTwoFactor(code);
-        if (result.success) {
-          toast({ title: "Success", description: safeServerMessage(result.message, "2FA verified successfully") });
-        } else {
-          const msg = safeServerMessage(result.message, t.twoFactorVerifyFailed);
-          setError(msg);
-          toast({ title: t.error, description: msg, variant: "destructive" });
-        }
-        return result;
-      } catch (err) {
-        const msg = graphqlErrorMessage(err, t.twoFactorVerifyFailed);
-        setError(msg);
-        toast({ title: t.error, description: msg, variant: "destructive" });
-        throw err;
-      } finally {
-        setLoading(false);
-      }
-    },
-    [toast, t],
-  );
-
-  return { verifyCode, loading, error };
-};
-
 export const useGetAssociationAnalytics = (
   associationId: string | null,
   period?: string
@@ -430,36 +358,4 @@ export const useGetAssociationAnalytics = (
     error: graphqlErrorText(query.error, t.analyticsLoadFailed),
     refetch: query.refetch,
   };
-};
-
-export const useDisableTwoFactor = () => {
-  const { toast } = useToast();
-  const t = useT();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const doDisable = useCallback(async (): Promise<{ success: boolean; message?: string }> => {
-    setLoading(true);
-    setError(null);
-    try {
-      const result = await disableTwoFactor();
-      if (result.success) {
-        toast({ title: "Success", description: safeServerMessage(result.message, "2FA has been disabled") });
-      } else {
-        const msg = safeServerMessage(result.message, t.twoFactorDisableFailed);
-        setError(msg);
-        toast({ title: t.error, description: msg, variant: "destructive" });
-      }
-      return result;
-    } catch (err) {
-      const msg = graphqlErrorMessage(err, t.twoFactorDisableFailed);
-      setError(msg);
-      toast({ title: t.error, description: msg, variant: "destructive" });
-      throw err;
-    } finally {
-      setLoading(false);
-    }
-  }, [toast, t]);
-
-  return { doDisable, loading, error };
 };

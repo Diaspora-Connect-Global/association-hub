@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -6,36 +7,16 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogFooter,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogAction,
-  AlertDialogCancel,
-} from "@/components/ui/alert-dialog";
 import {
   User,
   Shield,
   Upload,
   Eye,
   EyeOff,
-  Smartphone,
-  Mail,
   Phone,
+  Mail,
   Trash2,
 } from "lucide-react";
 import { useT } from "@/hooks/useT";
@@ -44,24 +25,33 @@ import {
   useUpdateAdminProfile,
   useUpdateAdminPassword,
   useAdminAvatarUpload,
-  useEnableTwoFactor,
-  useVerifyTwoFactor,
-  useDisableTwoFactor,
 } from "@/hooks/adminProfile";
+import { AdminTwoFactorCard } from "@/components/profile/AdminTwoFactorCard";
+import { passwordIssue } from "@/lib/setPassword";
+import { signOutAdmin } from "@/stores/adminAuthStore";
+import { toast } from "@/hooks/use-toast";
 
 // ── Schemas ─────────────────────────────────────────────────────────────────
 
 const personalInfoSchema = z.object({
-  firstName: z.string().min(1, "First name is required").max(50),
-  lastName: z.string().min(1, "Last name is required").max(50),
-  phone: z.string().max(20).optional().or(z.literal("")),
+  firstName: z.string().trim().min(1, "First name is required").max(60),
+  lastName: z.string().trim().min(1, "Last name is required").max(60),
+  // Optional; spaces, dashes and brackets are stripped, then it must be international (+233...).
+  phone: z
+    .string()
+    .max(32)
+    .optional()
+    .or(z.literal(""))
+    .refine((v) => !v || /^\+[1-9]\d{6,14}$/.test(v.replace(/[\s()-]/g, "")), {
+      message: "Use international format, for example +233201234567",
+    }),
 });
 type PersonalInfoValues = z.infer<typeof personalInfoSchema>;
 
 const passwordSchema = z
   .object({
     currentPassword: z.string().min(1, "Current password is required"),
-    newPassword: z.string().min(8, "Password must be at least 8 characters"),
+    newPassword: z.string().min(1, "New password is required"),
     confirmPassword: z.string().min(1, "Please confirm your password"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
@@ -70,13 +60,11 @@ const passwordSchema = z
   });
 type PasswordValues = z.infer<typeof passwordSchema>;
 
-// ── 2FA dialog state machine ─────────────────────────────────────────────────
-type TwoFAStep = "choose-method" | "show-qr" | "enter-otp";
-
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function AdminProfile() {
   const t = useT();
+  const navigate = useNavigate();
 
   // Password visibility toggles
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
@@ -87,24 +75,11 @@ export default function AdminProfile() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [avatarUrl, setAvatarUrl] = useState<string>("");
 
-  // 2FA enable dialog
-  const [twoFADialogOpen, setTwoFADialogOpen] = useState(false);
-  const [twoFAStep, setTwoFAStep] = useState<TwoFAStep>("choose-method");
-  const [twoFAMethod, setTwoFAMethod] = useState<"APP" | "SMS">("APP");
-  const [twoFAQrCode, setTwoFAQrCode] = useState<string>("");
-  const [otpValue, setOtpValue] = useState("");
-
-  // 2FA disable confirmation dialog
-  const [disableTwoFADialogOpen, setDisableTwoFADialogOpen] = useState(false);
-
   // Hooks
   const { profile, loading: profileLoading, fetchProfile } = useGetCurrentAdmin();
   const { loading: saving, saveProfile } = useUpdateAdminProfile();
   const { changePassword, loading: changingPassword } = useUpdateAdminPassword();
   const { uploadAvatar, uploading } = useAdminAvatarUpload();
-  const { initEnable, loading: enablingTwoFA } = useEnableTwoFactor();
-  const { verifyCode, loading: verifyingTwoFA } = useVerifyTwoFactor();
-  const { doDisable, loading: disablingTwoFA } = useDisableTwoFactor();
 
   // ── Personal Info Form ───────────────────────────────────────────────────
   const {
@@ -122,6 +97,7 @@ export default function AdminProfile() {
     register: registerPassword,
     handleSubmit: handleSubmitPassword,
     reset: resetPasswordForm,
+    setError: setPasswordFormError,
     formState: { errors: passwordErrors, isSubmitting: isSubmittingPassword },
   } = useForm<PasswordValues>({
     resolver: zodResolver(passwordSchema),
@@ -143,9 +119,9 @@ export default function AdminProfile() {
 
   const handleSave = async (values: PersonalInfoValues) => {
     await saveProfile({
-      firstName: values.firstName || undefined,
-      lastName: values.lastName || undefined,
-      phone: values.phone || undefined,
+      firstName: values.firstName.trim() || undefined,
+      lastName: values.lastName.trim() || undefined,
+      phone: values.phone?.replace(/[\s()-]/g, "") || undefined,
       avatarUrl: avatarUrl || undefined,
     });
   };
@@ -179,63 +155,23 @@ export default function AdminProfile() {
   };
 
   const handlePasswordChange = async (values: PasswordValues) => {
+    const issue = passwordIssue(values.newPassword);
+    if (issue) {
+      setPasswordFormError("newPassword", {
+        type: "manual",
+        message: t[`setPassword${issue[0].toUpperCase()}${issue.slice(1)}` as keyof typeof t],
+      });
+      return;
+    }
     try {
       const result = await changePassword(values.currentPassword, values.newPassword);
       // A refusal resolves with success: false (toast already shown) — keep the typed values.
-      if (result.success) resetPasswordForm();
-    } catch {
-      // error toast already shown by hook
-    }
-  };
-
-  // ── 2FA helpers ───────────────────────────────────────────────────────────
-
-  const handleToggle2FA = () => {
-    if (profile?.twoFactorEnabled) {
-      setDisableTwoFADialogOpen(true);
-    } else {
-      setTwoFAStep("choose-method");
-      setOtpValue("");
-      setTwoFAQrCode("");
-      setTwoFADialogOpen(true);
-    }
-  };
-
-  const handleProceedMethod = async () => {
-    try {
-      const result = await initEnable(twoFAMethod);
       if (result.success) {
-        if (twoFAMethod === "APP") {
-          setTwoFAQrCode(result.qrCode ?? "");
-          setTwoFAStep("show-qr");
-        } else {
-          setTwoFAStep("enter-otp");
-        }
-      }
-    } catch {
-      // error toast already shown by hook
-    }
-  };
-
-  const handleVerifyOtp = async () => {
-    try {
-      const result = await verifyCode(otpValue);
-      if (result.success) {
-        setTwoFADialogOpen(false);
-        setOtpValue("");
-        void fetchProfile();
-      }
-    } catch {
-      // error toast already shown by hook
-    }
-  };
-
-  const handleConfirmDisable2FA = async () => {
-    try {
-      const result = await doDisable();
-      if (result.success) {
-        setDisableTwoFADialogOpen(false);
-        void fetchProfile();
+        resetPasswordForm();
+        // Every other session of this admin ends at its next refresh, so sign in again here too.
+        toast({ title: t.adminSecPasswordChangedTitle, description: t.adminSecPasswordChangedBody });
+        signOutAdmin();
+        navigate("/login", { replace: true });
       }
     } catch {
       // error toast already shown by hook
@@ -246,7 +182,6 @@ export default function AdminProfile() {
   const firstInitial = profile?.firstName?.[0] ?? "";
   const lastInitial = profile?.lastName?.[0] ?? "";
   const initials = `${firstInitial}${lastInitial}`.toUpperCase();
-  const twoFactorEnabled = profile?.twoFactorEnabled ?? false;
 
   return (
     <AdminLayout
@@ -503,7 +438,7 @@ export default function AdminProfile() {
                     </p>
                   )}
                   <p className="caption-small text-muted-foreground">
-                    Must be at least 8 characters.
+                    {t.setPasswordRules}
                   </p>
                 </div>
 
@@ -549,214 +484,15 @@ export default function AdminProfile() {
               </div>
             </div>
 
-            {/* Two-Factor Authentication */}
-            <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
-              <div className="mb-6">
-                <h3 className="section-header">{t.twoFactorAuth}</h3>
-                <p className="body-small text-muted-foreground mt-1">
-                  Add an extra layer of security to your account.
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-4">
-                  <div className="flex min-w-0 items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                      <Smartphone className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="label-small">Two-Factor Authentication</p>
-                      <p className="caption-small text-muted-foreground">
-                        {twoFactorEnabled
-                          ? "Enabled — Your account is secured with 2FA"
-                          : "Not enabled — Enable for extra security"}
-                      </p>
-                    </div>
-                  </div>
-                  <Switch
-                    checked={twoFactorEnabled}
-                    onCheckedChange={handleToggle2FA}
-                    disabled={enablingTwoFA || disablingTwoFA || profileLoading}
-                  />
-                </div>
-              </div>
-            </div>
+            {/* Two-Factor Authentication (admin operations: app or email codes) */}
+            <AdminTwoFactorCard
+              initialMethod={profile?.twoFactorMethod}
+              onChanged={() => void fetchProfile()}
+            />
           </div>
         </TabsContent>
       </Tabs>
 
-      {/* ── Enable 2FA Dialog ───────────────────────────────────────────────── */}
-      <Dialog open={twoFADialogOpen} onOpenChange={setTwoFADialogOpen}>
-        <DialogContent className="max-w-sm">
-          {twoFAStep === "choose-method" && (
-            <>
-              <DialogHeader>
-                <DialogTitle>Enable Two-Factor Authentication</DialogTitle>
-                <DialogDescription>
-                  Choose how you want to receive authentication codes.
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="grid gap-3 py-2">
-                <button
-                  onClick={() => setTwoFAMethod("APP")}
-                  className={`flex items-center gap-3 rounded-lg border p-4 transition-colors text-left ${
-                    twoFAMethod === "APP"
-                      ? "border-primary bg-primary/5"
-                      : "border-border hover:border-primary/50"
-                  }`}
-                >
-                  <Smartphone className="h-5 w-5 shrink-0" />
-                  <div>
-                    <p className="label-small">Authenticator App</p>
-                    <p className="caption-small text-muted-foreground">
-                      Google Authenticator, Authy, etc.
-                    </p>
-                  </div>
-                </button>
-                <button
-                  onClick={() => setTwoFAMethod("SMS")}
-                  className={`flex items-center gap-3 rounded-lg border p-4 transition-colors text-left ${
-                    twoFAMethod === "SMS"
-                      ? "border-primary bg-primary/5"
-                      : "border-border hover:border-primary/50"
-                  }`}
-                >
-                  <Mail className="h-5 w-5 shrink-0" />
-                  <div>
-                    <p className="label-small">SMS</p>
-                    <p className="caption-small text-muted-foreground">
-                      Receive codes via text message
-                    </p>
-                  </div>
-                </button>
-              </div>
-
-              <DialogFooter>
-                <Button variant="outline" onClick={() => setTwoFADialogOpen(false)}>
-                  Cancel
-                </Button>
-                <Button onClick={handleProceedMethod} disabled={enablingTwoFA}>
-                  {enablingTwoFA ? t.loading : "Continue"}
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-
-          {twoFAStep === "show-qr" && (
-            <>
-              <DialogHeader>
-                <DialogTitle>Scan QR Code</DialogTitle>
-                <DialogDescription>
-                  Scan this QR code with your authenticator app, then enter the 6-digit code it
-                  generates.
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="flex flex-col items-center gap-4 py-2">
-                {twoFAQrCode ? (
-                  <img
-                    src={twoFAQrCode}
-                    alt="2FA QR Code"
-                    className="h-48 w-48 rounded-lg border border-border"
-                  />
-                ) : (
-                  <div className="h-48 w-48 rounded-lg border border-border bg-muted flex items-center justify-center">
-                    <p className="caption-small text-muted-foreground">No QR code available</p>
-                  </div>
-                )}
-
-                <div className="w-full space-y-2">
-                  <Label htmlFor="otp-qr" className="label-small">
-                    Verification Code
-                  </Label>
-                  <Input
-                    id="otp-qr"
-                    placeholder="000000"
-                    maxLength={6}
-                    value={otpValue}
-                    onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                    className="text-center tracking-widest text-lg"
-                  />
-                </div>
-              </div>
-
-              <DialogFooter>
-                <Button variant="outline" onClick={() => setTwoFAStep("choose-method")}>
-                  Back
-                </Button>
-                <Button
-                  onClick={handleVerifyOtp}
-                  disabled={otpValue.length < 6 || verifyingTwoFA}
-                >
-                  {verifyingTwoFA ? t.loading : "Verify"}
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-
-          {twoFAStep === "enter-otp" && (
-            <>
-              <DialogHeader>
-                <DialogTitle>Enter SMS Code</DialogTitle>
-                <DialogDescription>
-                  A 6-digit code has been sent to your phone number. Enter it below to complete
-                  setup.
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="py-2 space-y-2">
-                <Label htmlFor="otp-sms" className="label-small">
-                  Verification Code
-                </Label>
-                <Input
-                  id="otp-sms"
-                  placeholder="000000"
-                  maxLength={6}
-                  value={otpValue}
-                  onChange={(e) => setOtpValue(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  className="text-center tracking-widest text-lg"
-                />
-              </div>
-
-              <DialogFooter>
-                <Button variant="outline" onClick={() => setTwoFAStep("choose-method")}>
-                  Back
-                </Button>
-                <Button
-                  onClick={handleVerifyOtp}
-                  disabled={otpValue.length < 6 || verifyingTwoFA}
-                >
-                  {verifyingTwoFA ? t.loading : "Verify"}
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
-
-      {/* ── Disable 2FA Confirmation ────────────────────────────────────────── */}
-      <AlertDialog open={disableTwoFADialogOpen} onOpenChange={setDisableTwoFADialogOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Disable Two-Factor Authentication?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This will remove the extra layer of security from your account. You can re-enable it
-              at any time.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={disablingTwoFA}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleConfirmDisable2FA}
-              disabled={disablingTwoFA}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              {disablingTwoFA ? t.loading : "Disable 2FA"}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </AdminLayout>
   );
 }
