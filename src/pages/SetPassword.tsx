@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useSettings } from "@/contexts/SettingsContext";
 import { useTranslation } from "@/lib/translations";
-import { forgotPassword, resetPassword } from "@/services/graphql/adminAuth";
+import { requestAdminPasswordReset, resetAdminPassword } from "@/services/graphql/adminAuth";
 import {
   PASSWORD_MAX_LENGTH,
   emailFromNavState,
@@ -20,8 +20,8 @@ import {
 import diaspoplugLogo from "@/assets/diaspo-plug-logo.svg";
 
 const api: SetPasswordApi = {
-  forgotPassword: forgotPassword,
-  resetPassword: resetPassword,
+  requestReset: requestAdminPasswordReset,
+  resetPassword: resetAdminPassword,
 };
 
 type Step = "request" | "reset";

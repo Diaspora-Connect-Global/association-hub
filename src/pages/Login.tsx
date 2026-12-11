@@ -8,7 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 import { forgotPasswordNavigation } from "@/lib/setPassword";
 import { toast } from "@/hooks/use-toast";
-import { useAdminAuthStore } from "@/stores/adminAuthStore";
+import { useAdminAuthStore, type TwoFactorChallenge } from "@/stores/adminAuthStore";
+import { TwoFactorLoginStep } from "@/components/auth/TwoFactorLoginStep";
 import { useSettings } from "@/contexts/SettingsContext";
 import { useTranslation } from "@/lib/translations";
 import { consumeSignOutReason } from "@/lib/idleSessionChannel";
@@ -26,6 +27,8 @@ export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  const [challenge, setChallenge] = useState<TwoFactorChallenge | null>(null);
+  const [stepNotice, setStepNotice] = useState<string | null>(null);
   const hasShownExpiryMessage = useRef(false);
   const accessToken = useAdminAuthStore((state) => state.accessToken);
   const admin = useAdminAuthStore((state) => state.admin);
@@ -115,6 +118,12 @@ export default function Login() {
     const result = await login(email, password);
     setIsLoading(false);
 
+    if (result.twoFactor) {
+      setStepNotice(null);
+      setChallenge(result.twoFactor);
+      return;
+    }
+
     if (result.success) {
       toast({
         title: "Login Successful",
@@ -137,6 +146,20 @@ export default function Login() {
     navigate(to, { state });
   };
 
+  const handleSignedIn = () => {
+    toast({
+      title: "Login Successful",
+      description: "Welcome back! Redirecting to your association dashboard...",
+    });
+    navigate(redirectTarget, { replace: true });
+  };
+
+  const handleBackToPassword = (message?: string) => {
+    setChallenge(null);
+    setPassword("");
+    setStepNotice(message ?? null);
+  };
+
   return (
     <div className="min-h-screen flex">
       {/* Left Side - Login Form */}
@@ -153,13 +176,27 @@ export default function Login() {
           {/* Login Card */}
           <Card className="border-border">
             <CardHeader className="space-y-1">
-              <CardTitle className="text-xl">Welcome back</CardTitle>
+              <CardTitle className="text-xl">{challenge ? tr.adminSecLoginTitle : "Welcome back"}</CardTitle>
               <CardDescription>
-                Sign in with your association admin account to continue
+                {challenge
+                  ? tr.adminSecLoginSubtitle
+                  : "Sign in with your association admin account to continue"}
               </CardDescription>
             </CardHeader>
             <CardContent>
+              {challenge ? (
+                <TwoFactorLoginStep
+                  challenge={challenge}
+                  onSignedIn={handleSignedIn}
+                  onBack={handleBackToPassword}
+                />
+              ) : (
               <form onSubmit={handleLogin} className="space-y-4">
+                {stepNotice && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {stepNotice}
+                  </p>
+                )}
                 {/* Email Field */}
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
@@ -255,6 +292,7 @@ export default function Login() {
                   )}
                 </Button>
               </form>
+              )}
 
               {/* Security Note */}
               <p className="mt-4 text-xs text-center text-muted-foreground">
