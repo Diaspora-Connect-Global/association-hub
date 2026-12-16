@@ -105,7 +105,7 @@ List or search opportunities with filters and pagination.
 | `limit`         | number | 20        | Max 50 |
 | `offset`        | number | 0        | Pagination |
 | `searchTerm`    | string | —         | Full-text on title/description |
-| `type`          | OpportunityTypeEnum | — | e.g. EMPLOYMENT, FELLOWSHIP |
+| `type`          | OpportunityTypeEnum | — | e.g. EMPLOYMENT, INTERNSHIP, FELLOWSHIP |
 | `category`      | OpportunityCategoryEnum | — | e.g. FELLOWSHIPS_LEADERSHIP |
 | `subCategory`   | string | —         | |
 | `workMode`      | WorkModeEnum | —    | REMOTE, HYBRID, ONSITE |
@@ -305,7 +305,7 @@ Mark application as under review and optionally add notes.
 
 | Enum | Values |
 |------|--------|
-| **OpportunityTypeEnum** | EMPLOYMENT, SCHOLARSHIP, INVESTMENT, FELLOWSHIP, INITIATIVE, GRANT, PROGRAM, VOLUNTEER, CONTRACT |
+| **OpportunityTypeEnum** | EMPLOYMENT, INTERNSHIP, SCHOLARSHIP, INVESTMENT, FELLOWSHIP, INITIATIVE, GRANT, PROGRAM, VOLUNTEER, CONTRACT |
 | **OpportunityCategoryEnum** | EMPLOYMENT_CAREER, EDUCATION_TRAINING, FUNDING_GRANTS, FELLOWSHIPS_LEADERSHIP, BUSINESS_INVESTMENT, VOLUNTEERING_SOCIAL_IMPACT, EVENT_CREATIVE_INDUSTRY, AGRICULTURE_SUSTAINABILITY, REAL_ESTATE_INFRASTRUCTURE, GOVERNMENT_EMBASSY_INITIATIVES, INNOVATION_RESEARCH, FINANCE_ECONOMICS, RETURN_REINTEGRATION |
 | **WorkModeEnum** | REMOTE, HYBRID, ONSITE |
 | **EngagementTypeEnum** | FULL_TIME, PART_TIME, CONTRACT |

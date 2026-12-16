@@ -47,6 +47,11 @@ describe("opportunity input mapping", () => {
     }
   });
 
+  it("passes the internship type through unchanged", () => {
+    const input = buildCreateInput({ ...base, type: "INTERNSHIP", category: "EMPLOYMENT_CAREER" }, "assoc-1");
+    expect(input).toMatchObject({ type: "INTERNSHIP", category: "EMPLOYMENT_CAREER" });
+  });
+
   it("update maps the same way", () => {
     const input = buildUpdateInput(base) as unknown as Record<string, unknown>;
     expect(input).toMatchObject({ scope: "Lead things", eligibilityCriteria: "Be eligible", deliveryMode: "IN_PERSON", commitmentType: "PROJECT_BASED", compensationMin: 150050, compensationMax: 200000, compensationCurrency: "GHS" });

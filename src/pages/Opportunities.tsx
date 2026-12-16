@@ -473,6 +473,7 @@ export default function Opportunities() {
             <SelectContent>
               <SelectItem value="all">{t.allTypes}</SelectItem>
               <SelectItem value="EMPLOYMENT">Employment</SelectItem>
+              <SelectItem value="INTERNSHIP">Internship</SelectItem>
               <SelectItem value="FELLOWSHIP">Fellowship</SelectItem>
               <SelectItem value="GRANT">Grant</SelectItem>
               <SelectItem value="PROGRAM">Program</SelectItem>

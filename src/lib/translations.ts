@@ -495,6 +495,7 @@ type TranslationKeys = {
   composerOppPostedTitle: string;
   composerOppPostedDesc: string;
   composerOppType_EMPLOYMENT: string;
+  composerOppType_INTERNSHIP: string;
   composerOppType_CONTRACT: string;
   composerOppType_VOLUNTEER: string;
   composerOppType_SCHOLARSHIP: string;
@@ -1893,6 +1894,7 @@ const translations: Record<Language, TranslationKeys> = {
     composerOppPostedTitle: "Post and opportunity published",
     composerOppPostedDesc: "Applications will appear under Opportunities.",
     composerOppType_EMPLOYMENT: "Employment",
+    composerOppType_INTERNSHIP: "Internship",
     composerOppType_CONTRACT: "Contract",
     composerOppType_VOLUNTEER: "Volunteer",
     composerOppType_SCHOLARSHIP: "Scholarship",
@@ -3181,6 +3183,7 @@ const translations: Record<Language, TranslationKeys> = {
     composerOppPostedTitle: "Publication et opportunité publiées",
     composerOppPostedDesc: "Les candidatures apparaîtront dans Opportunités.",
     composerOppType_EMPLOYMENT: "Emploi",
+    composerOppType_INTERNSHIP: "Stage",
     composerOppType_CONTRACT: "Contrat",
     composerOppType_VOLUNTEER: "Bénévolat",
     composerOppType_SCHOLARSHIP: "Bourse d'études",
@@ -4470,6 +4473,7 @@ const translations: Record<Language, TranslationKeys> = {
     composerOppPostedTitle: "Beitrag und Gelegenheit veröffentlicht",
     composerOppPostedDesc: "Bewerbungen erscheinen unter Gelegenheiten.",
     composerOppType_EMPLOYMENT: "Anstellung",
+    composerOppType_INTERNSHIP: "Praktikum",
     composerOppType_CONTRACT: "Auftrag",
     composerOppType_VOLUNTEER: "Ehrenamt",
     composerOppType_SCHOLARSHIP: "Stipendium",
@@ -5751,6 +5755,7 @@ const translations: Record<Language, TranslationKeys> = {
     composerOppPostedTitle: "Publicación y oportunidad publicadas",
     composerOppPostedDesc: "Las solicitudes aparecerán en Oportunidades.",
     composerOppType_EMPLOYMENT: "Empleo",
+    composerOppType_INTERNSHIP: "Prácticas",
     composerOppType_CONTRACT: "Contrato",
     composerOppType_VOLUNTEER: "Voluntariado",
     composerOppType_SCHOLARSHIP: "Beca",
@@ -6922,6 +6927,7 @@ const translations: Record<Language, TranslationKeys> = {
     composerOppPostedTitle: "Post e opportunità pubblicati",
     composerOppPostedDesc: "Le candidature appariranno in Opportunità.",
     composerOppType_EMPLOYMENT: "Impiego",
+    composerOppType_INTERNSHIP: "Tirocinio",
     composerOppType_CONTRACT: "Contratto",
     composerOppType_VOLUNTEER: "Volontariato",
     composerOppType_SCHOLARSHIP: "Borsa di studio",

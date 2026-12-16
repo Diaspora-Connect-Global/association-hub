@@ -48,6 +48,7 @@ export function OpportunitiesCardView({
 
   const typeLabels: Record<OpportunityTypeEnum, string> = {
     EMPLOYMENT: "Employment",
+    INTERNSHIP: "Internship",
     SCHOLARSHIP: "Scholarship",
     INVESTMENT: "Investment",
     FELLOWSHIP: "Fellowship",

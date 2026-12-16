@@ -82,6 +82,7 @@ export function OpportunitiesTable({
 
   const typeLabels: Record<OpportunityTypeEnum, string> = {
     EMPLOYMENT: "Employment",
+    INTERNSHIP: "Internship",
     SCHOLARSHIP: "Scholarship",
     INVESTMENT: "Investment",
     FELLOWSHIP: "Fellowship",

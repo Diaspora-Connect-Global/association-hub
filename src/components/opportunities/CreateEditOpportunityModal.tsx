@@ -66,6 +66,7 @@ interface CreateEditOpportunityModalProps {
 
 const opportunityTypeOptions: OpportunityTypeEnum[] = [
   "EMPLOYMENT",
+  "INTERNSHIP",
   "SCHOLARSHIP",
   "INVESTMENT",
   "FELLOWSHIP",

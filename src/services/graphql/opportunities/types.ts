@@ -1,6 +1,7 @@
 /** Opportunity type enum from API */
 export type OpportunityTypeEnum =
   | "EMPLOYMENT"
+  | "INTERNSHIP"
   | "SCHOLARSHIP"
   | "INVESTMENT"
   | "FELLOWSHIP"
