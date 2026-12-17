@@ -232,7 +232,11 @@ export const ROLE_TEXTS: Record<Language, RoleTextTree> = {
       "customRoles": "Custom roles",
       "passwordHint": "At least 12 characters. Passwords that have appeared in a known data breach are refused.",
       "passwordTooShort": "The password must be at least 12 characters long.",
-      "noCustomRoles": "No custom roles yet. Create one in the Roles tab to offer it here."
+      "noCustomRoles": "No custom roles yet. Create one in the Roles tab to offer it here.",
+      "roleTaken": "{{role}} (already assigned)",
+      "deactivateTitle": "Deactivate admin",
+      "deactivateBody": "{{email}} will not be able to sign in until you activate the account again. If they are signed in now, they lose access within 15 minutes.",
+      "deactivateReason": "Reason"
     }
   },
   "de": {
@@ -455,7 +459,11 @@ export const ROLE_TEXTS: Record<Language, RoleTextTree> = {
       "customRoles": "Eigene Rollen",
       "passwordHint": "Mindestens 12 Zeichen. Passwörter, die in einem bekannten Datenleck aufgetaucht sind, werden abgelehnt.",
       "passwordTooShort": "Das Passwort muss mindestens 12 Zeichen lang sein.",
-      "noCustomRoles": "Noch keine eigenen Rollen. Erstellen Sie im Tab „Rollen“ eine, um sie hier anzubieten."
+      "noCustomRoles": "Noch keine eigenen Rollen. Erstellen Sie im Tab „Rollen“ eine, um sie hier anzubieten.",
+      "roleTaken": "{{role}} (bereits vergeben)",
+      "deactivateTitle": "Admin deaktivieren",
+      "deactivateBody": "{{email}} kann sich erst wieder anmelden, wenn Sie das Konto aktivieren. Ist die Person gerade angemeldet, verliert sie den Zugriff innerhalb von 15 Minuten.",
+      "deactivateReason": "Grund"
     }
   },
   "es": {
@@ -678,7 +686,11 @@ export const ROLE_TEXTS: Record<Language, RoleTextTree> = {
       "customRoles": "Roles personalizados",
       "passwordHint": "Al menos 12 caracteres. Se rechazan las contraseñas que han aparecido en una filtración de datos conocida.",
       "passwordTooShort": "La contraseña debe tener al menos 12 caracteres.",
-      "noCustomRoles": "Aún no hay roles personalizados. Crea uno en la pestaña Roles para ofrecerlo aquí."
+      "noCustomRoles": "Aún no hay roles personalizados. Crea uno en la pestaña Roles para ofrecerlo aquí.",
+      "roleTaken": "{{role}} (ya asignado)",
+      "deactivateTitle": "Desactivar admin",
+      "deactivateBody": "{{email}} no podrá iniciar sesión hasta que vuelvas a activar la cuenta. Si tiene la sesión abierta ahora, pierde el acceso en un máximo de 15 minutos.",
+      "deactivateReason": "Motivo"
     }
   },
   "fr": {
@@ -901,7 +913,11 @@ export const ROLE_TEXTS: Record<Language, RoleTextTree> = {
       "customRoles": "Rôles personnalisés",
       "passwordHint": "Au moins 12 caractères. Les mots de passe apparus dans une fuite de données connue sont refusés.",
       "passwordTooShort": "Le mot de passe doit contenir au moins 12 caractères.",
-      "noCustomRoles": "Aucun rôle personnalisé pour l’instant. Créez-en un dans l’onglet Rôles pour le proposer ici."
+      "noCustomRoles": "Aucun rôle personnalisé pour l’instant. Créez-en un dans l’onglet Rôles pour le proposer ici.",
+      "roleTaken": "{{role}} (déjà attribué)",
+      "deactivateTitle": "Désactiver l’admin",
+      "deactivateBody": "{{email}} ne pourra plus se connecter tant que vous n’aurez pas réactivé le compte. Si cette personne est connectée en ce moment, elle perd l’accès dans les 15 minutes.",
+      "deactivateReason": "Motif"
     }
   },
   "it": {
@@ -1124,7 +1140,11 @@ export const ROLE_TEXTS: Record<Language, RoleTextTree> = {
       "customRoles": "Ruoli personalizzati",
       "passwordHint": "Almeno 12 caratteri. Le password comparse in una violazione di dati nota vengono rifiutate.",
       "passwordTooShort": "La password deve contenere almeno 12 caratteri.",
-      "noCustomRoles": "Nessun ruolo personalizzato per ora. Creane uno nella scheda Ruoli per proporlo qui."
+      "noCustomRoles": "Nessun ruolo personalizzato per ora. Creane uno nella scheda Ruoli per proporlo qui.",
+      "roleTaken": "{{role}} (già assegnato)",
+      "deactivateTitle": "Disattiva admin",
+      "deactivateBody": "{{email}} non potrà accedere finché non riattiverai l’account. Se ora ha una sessione aperta, perde l’accesso entro 15 minuti.",
+      "deactivateReason": "Motivo"
     }
   }
 };

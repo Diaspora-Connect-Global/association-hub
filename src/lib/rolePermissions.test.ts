@@ -109,7 +109,8 @@ describe("catalogue and templates", () => {
       for (const k of ["readyMade.use", "readyMade.title", "form.template", "deleteConfirm"]) {
         expect(roleText(lang, `roles.${k}`) !== `roles.${k}`, `${lang} roles.${k}`).toBe(true);
       }
-      for (const k of ["builtInRoles", "customRoles", "passwordHint", "passwordTooShort", "noCustomRoles"]) {
+      for (const k of ["builtInRoles", "customRoles", "passwordHint", "passwordTooShort", "noCustomRoles",
+        "roleTaken", "deactivateTitle", "deactivateBody", "deactivateReason"]) {
         expect(dict.admins?.[k], `${lang} admins.${k}`).toBeTruthy();
       }
     }
